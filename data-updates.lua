@@ -72,4 +72,10 @@ if mods["carna"] then
     end
 end
 
+if mods["Cerys-Moon-of-Fulgora"] then
+    if settings.startup["cwn-enable-cerys-changes"].value then
+        require("__celestial-weather-additions-updated__.weather.cerys")
+    end
+end
+
 require("__celestial-weather-additions-updated__.weather.nauvis")
