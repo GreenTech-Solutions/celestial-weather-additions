@@ -95,6 +95,15 @@ If a video does not load, the Additions previews are also in [this album](https:
 ## Khemia
 ![Khemia](https://i.imgur.com/zUbejwJ.mp4)
 
+## Cerys
+![Cerys](https://i.imgur.com/Xux1xcF.mp4)
+
+## Maraxsis
+![Maraxsis](https://i.imgur.com/kd5HMMM.mp4)
+
+## Maraxsis trench
+![Maraxsis trench](https://i.imgur.com/ZShuR9L.mp4)
+
 ---
 
 # Credits
