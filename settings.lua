@@ -770,6 +770,78 @@ if mods["Cerys-Moon-of-Fulgora"] then
     })
 end
 
+if mods["maraxsis"] then
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-enable-maraxsis-changes",
+            setting_type = "startup",
+            default_value = true,
+            order = "m0"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-maraxsis-caustics",
+            setting_type = "startup",
+            default_value = true,
+            order = "m1"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-maraxsis-marine-snow",
+            setting_type = "startup",
+            default_value = true,
+            order = "m2"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-maraxsis-mist",
+            setting_type = "startup",
+            default_value = true,
+            order = "m3"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-maraxsis-light-rays",
+            setting_type = "startup",
+            default_value = true,
+            order = "m4"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-maraxsis-trench-marine-snow",
+            setting_type = "startup",
+            default_value = true,
+            order = "m5"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-maraxsis-trench-motes",
+            setting_type = "startup",
+            default_value = true,
+            order = "m6"
+        }
+    })
+end
+
 -- Nauvis: off by default, the developers kept rain and lowland fog for Gleba
 data:extend({
     {

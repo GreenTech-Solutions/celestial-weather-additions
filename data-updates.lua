@@ -78,4 +78,10 @@ if mods["Cerys-Moon-of-Fulgora"] then
     end
 end
 
+if mods["maraxsis"] then
+    if settings.startup["cwn-enable-maraxsis-changes"].value then
+        require("__celestial-weather-additions-updated__.weather.maraxsis")
+    end
+end
+
 require("__celestial-weather-additions-updated__.weather.nauvis")
