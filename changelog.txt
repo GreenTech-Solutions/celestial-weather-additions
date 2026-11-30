@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.10.0
+Date: 2026-11-30
+  Features:
+    - Cerys gets blue plasma arcs, aurora glow and sparks from its magnetic field, each with a toggle and a color setting
+    - Maraxsis gets caustics on the seabed, marine snow, mist and rays of sunlight, and its trench gets marine snow and glowing motes
+---------------------------------------------------------------------------------------------------
 Version: 1.9.0
 Date: 2026-11-26
   Features:
