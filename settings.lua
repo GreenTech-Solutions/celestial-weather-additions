@@ -698,6 +698,78 @@ if mods["carna"] then
     })
 end
 
+if mods["Cerys-Moon-of-Fulgora"] then
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-enable-cerys-changes",
+            setting_type = "startup",
+            default_value = true,
+            order = "l0"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-cerys-plasma-arcs",
+            setting_type = "startup",
+            default_value = true,
+            order = "l1"
+        }
+    })
+
+    data:extend({
+        {
+            type = "color-setting",
+            name = "cwn-cerys-plasma-arcs-color",
+            setting_type = "startup",
+            default_value = {0.55, 0.75, 1.0, 0.8},
+            order = "l2"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-cerys-aurora",
+            setting_type = "startup",
+            default_value = true,
+            order = "l3"
+        }
+    })
+
+    data:extend({
+        {
+            type = "color-setting",
+            name = "cwn-cerys-aurora-color",
+            setting_type = "startup",
+            default_value = {0.35, 0.3, 0.95, 0.45},
+            order = "l4"
+        }
+    })
+
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-cerys-sparks",
+            setting_type = "startup",
+            default_value = true,
+            order = "l5"
+        }
+    })
+
+    data:extend({
+        {
+            type = "color-setting",
+            name = "cwn-cerys-sparks-color",
+            setting_type = "startup",
+            default_value = {0.7, 0.9, 1.0, 1.0},
+            order = "l6"
+        }
+    })
+end
+
 -- Nauvis: off by default, the developers kept rain and lowland fog for Gleba
 data:extend({
     {

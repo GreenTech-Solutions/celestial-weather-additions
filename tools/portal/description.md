@@ -35,6 +35,7 @@ Modded planets:
 * **[Igrys](https://mods.factorio.com/mod/Igrys)**: orange starlike particles and dust.
 * **[Khemia](https://mods.factorio.com/mod/alchemy-khemia)**: magenta starlike particles and dust.
 * **[Carna](https://mods.factorio.com/mod/carna)**: plasma fog and sparks (work in progress).
+* **[Cerys](https://mods.factorio.com/mod/Cerys-Moon-of-Fulgora)**: blue plasma arcs, aurora glow and sparks from its strong magnetic field.
 
 ## Known issues
 
@@ -100,7 +101,7 @@ If a video does not load, the Additions previews are also in [this album](https:
 * [Varaxia](https://mods.factorio.com/user/Varaxia): the original [Celestial Weather](https://mods.factorio.com/mod/celestial-weather), the weather of the vanilla planets and of Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures and Nix, and its textures and rain sound.
 * [shibadisaster](https://mods.factorio.com/user/shibadisaster): [Celestial Weather Additions](https://mods.factorio.com/mod/celestial-weather-additions), the effects for Paracelsin, Muria, Rubia, Vesta, Pelagos, Panglia, Rabbasca, Cubium, Igrys, Khemia and Carna, and the thumbnail (based on the Panglia and Vesta starmap icons).
 * [TheN8mare](https://mods.factorio.com/user/TheN8mare): [Celestial Weather (2.1 Fork)](https://mods.factorio.com/mod/celestial-weather-updated), which kept Celestial Weather alive on Factorio 2.1.
-* [Deadpoolweid](https://mods.factorio.com/user/Deadpoolweid): the 2.1 update of Celestial Weather Additions, the merge into one mod and its maintenance.
+* [Deadpoolweid](https://mods.factorio.com/user/Deadpoolweid): the 2.1 update of Celestial Weather Additions, the merge into one mod, the effects for Cerys, and its maintenance.
 * lyx_kljk: the Chinese translation of Celestial Weather.
 * The Foundry members, who helped Varaxia figure out modding.
 * Some effects were made with [mebiusbox's EffectTextureMaker](https://mebiusbox.github.io/contents/EffectTextureMaker/).
