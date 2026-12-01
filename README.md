@@ -38,6 +38,8 @@ Modded planets:
 * **[Cerys](https://mods.factorio.com/mod/Cerys-Moon-of-Fulgora)**: blue plasma arcs, aurora glow and sparks from its strong magnetic field.
 * **[Maraxsis](https://mods.factorio.com/mod/maraxsis)**: caustics on the seabed, marine snow, mist and rays of sunlight; marine snow and glowing motes in the trench.
 
+With [Real Wind](https://mods.factorio.com/mod/real-wind) 1.0.13 or later, its gusts blow on the planets above too, not only on Nauvis: strong on the sandstorm planets and Frozeta, calm where snow falls slowly, with leaves and swaying trees only on Lignumis. Rubia, Muluna and Cerys keep the wind of their own mods; there is no wind under water on Maraxsis or in the near vacuum of Rabbasca. A startup setting turns it off.
+
 ## Known issues
 
 * Adding the mod to an existing save may make the fog move much faster. It is harmless.
