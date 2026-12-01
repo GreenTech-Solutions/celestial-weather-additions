@@ -934,3 +934,15 @@ for mod_name, setting_names in pairs(real_weather_overlaps) do
         end
     end
 end
+
+if mods["real-wind"] then
+    data:extend({
+        {
+            type = "bool-setting",
+            name = "cwn-real-wind-planets",
+            setting_type = "startup",
+            default_value = true,
+            order = "0b"
+        }
+    })
+end

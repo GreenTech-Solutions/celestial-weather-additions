@@ -85,3 +85,6 @@ if mods["maraxsis"] then
 end
 
 require("__celestial-weather-additions-updated__.weather.nauvis")
+
+-- Real Wind gusts on the planets with weather from this mod
+require("__celestial-weather-additions-updated__.compat.real-wind")
