@@ -3,6 +3,9 @@
 
 -- Celestial Weather (Varaxia, 2.1 fork by TheN8mare) is merged into this mod and runs first: the planet files below
 -- build on its effects (Paracelsin recolors its pa_snow).
+local smoke_dedup = require("__celestial-weather-additions-updated__.common.smoke-dedup")
+local smokes_before = smoke_dedup.snapshot()
+
 require("__celestial-weather-additions-updated__.celestial-weather.data-updates")
 
 -- nested so we can potentially hide settings when the corresponding mod is disabled without crashing
@@ -88,3 +91,8 @@ require("__celestial-weather-additions-updated__.weather.nauvis")
 
 -- Real Wind gusts on the planets with weather from this mod
 require("__celestial-weather-additions-updated__.compat.real-wind")
+
+-- the engine allows only 255 trivial-smoke prototypes: merge the copies this mod made, then sparse smokes become
+-- entities, which share the 65535 limit of all entities
+smoke_dedup.run(smokes_before)
+require("__celestial-weather-additions-updated__.common.smoke-entities").run(smokes_before)
