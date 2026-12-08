@@ -1,69 +1,96 @@
 ---------------------------------------------------------------------------------------------------
 Version: 1.12.0
 Date: 2026-12-04
-  Features:
-    - sparse weather smokes become smoke-with-trigger entities, so the mod no longer fills the 255 trivial-smoke limit of the engine
+  Bugfixes:
+    - Sparse weather effects no longer use up the game's limit of 255 smoke types.
 ---------------------------------------------------------------------------------------------------
 Version: 1.11.0
 Date: 2026-12-01
   Features:
-    - with Real Wind 1.0.13 or later, its gusts blow on the planets that get weather from this mod, not only on Nauvis: stronger in sandstorms and on Frozeta, calmer in slow snowfall; a startup setting turns it off
+    - With Real Wind 1.0.13 or later, its gusts blow on every planet that gets weather from this mod, not only on Nauvis. They are stronger in sandstorms and on Frozeta and calmer in slow snowfall. A startup setting turns this off.
 ---------------------------------------------------------------------------------------------------
 Version: 1.10.0
 Date: 2026-11-30
   Features:
-    - Cerys gets blue plasma arcs, aurora glow and sparks from its magnetic field, each with a toggle and a color setting
-    - Maraxsis gets caustics on the seabed, marine snow, mist and rays of sunlight, and its trench gets marine snow and glowing motes
+    - Cerys gets blue plasma arcs, an aurora glow and sparks from its magnetic field, each with a toggle and a color setting.
+    - Maraxsis gets caustics on the seabed, marine snow, mist and rays of sunlight. Its trench gets marine snow and glowing motes.
+  Mods optional:
+    - Cerys (new)
+    - Maraxsis (new)
 ---------------------------------------------------------------------------------------------------
 Version: 1.9.0
 Date: 2026-11-26
   Features:
-    - with Real Rain or Real Wind installed, the Nauvis rain, falling leaves and wind gusts of this mod are turned off and hidden, so Nauvis gets only their weather cycle ([#10](https://github.com/GreenTech-Solutions/celestial-weather-additions/issues/10))
+    - With Real Rain or Real Wind installed, the Nauvis rain, falling leaves and wind gusts of this mod are off and hidden, so Nauvis gets only their weather.
+  Mods optional:
+    - Real Rain (new)
+    - Real Wind (new)
 ---------------------------------------------------------------------------------------------------
 Version: 1.8.0
 Date: 2026-11-18
-  Features:
-    - [locale] Russian translation ([#9](https://github.com/GreenTech-Solutions/celestial-weather-additions/issues/9))
+  Locale:
+    - Russian translation.
 ---------------------------------------------------------------------------------------------------
 Version: 1.7.0
 Date: 2026-11-13
   Features:
-    - a save with Celestial Weather or its Additions switches to this mod without leftover storage ([#8](https://github.com/GreenTech-Solutions/celestial-weather-additions/issues/8))
+    - A save with Celestial Weather or Celestial Weather Additions switches to this mod without leftover data.
 ---------------------------------------------------------------------------------------------------
 Version: 1.6.0
 Date: 2026-10-13
   Features:
-    - Nauvis can also have falling leaves in forests, pollen over grasslands, golden sunsets and dawns, and wind gusts, all off by default
-    - Nauvis can have Gleba's rain and lowland fog over its lakes, off by default; turn them on in the settings
+    - Nauvis can have falling leaves in forests, pollen over grasslands, golden sunsets and dawns, and wind gusts.
+    - Nauvis can have the rain of Gleba and lowland fog over its lakes.
+  Info:
+    - The new Nauvis weather is off by default. Turn it on in the mod settings.
 ---------------------------------------------------------------------------------------------------
 Version: 1.5.1
 Date: 2026-10-13
   Bugfixes:
-    - settings for planets of other mods showed even when the planet mod was not installed
-    - the Muluna dust particle amount setting did nothing; it works now, and its default of 2 doubles the dust
-    - the rain on Vulcanus, Corrundum and Lignumis replaced the planet's own ambient sounds: Vulcanus lost its distant rumble and flames, Corrundum its distant thunder
+    - Settings for planets of other mods no longer show when the planet mod is not installed.
+    - The Muluna dust particle amount setting works. Its default of 2 doubles the dust.
+    - Rain on Vulcanus, Corrundum and Lignumis no longer replaces the planet's own ambient sounds, such as the distant rumble and flames of Vulcanus and the distant thunder of Corrundum.
 ---------------------------------------------------------------------------------------------------
 Version: 1.5.0
 Date: 2026-10-13
-  Features:
-    - Celestial Weather is merged into this mod, now named Celestial Weather Next: remove Celestial Weather (2.1 Fork), your settings carry over
+  Major Features:
+    - Celestial Weather is merged into this mod, now named Celestial Weather Next.
+  Info:
+    - Remove Celestial Weather (2.1 Fork). Your settings carry over.
+  Mods optional:
+    - Corrundum (new)
+    - Dea Dia System (ALPHA) (new)
+    - Lignumis (new)
+    - Metal and Stars (new)
+    - Moshine (new)
+    - Muluna, Moon of Nauvis (new)
+    - Secretas&Frozeta (new)
+  Mods incompatible:
+    - Celestial Weather (new)
+    - Celestial Weather (2.1 Fork) (was required)
 ---------------------------------------------------------------------------------------------------
 Version: 1.4.0
 Date: 2026-10-13
   Features:
-    - Paracelsin volcanic winter is now enabled by default, at the request of the Paracelsin author
+    - Paracelsin volcanic winter is on by default, at the request of the Paracelsin author.
   Bugfixes:
-    - Paracelsin ash snow crashed the load when Celestial Weather had its Paracelsin weather disabled
+    - Fixed a crash on load from Paracelsin ash snow when Celestial Weather had its Paracelsin weather off.
 ---------------------------------------------------------------------------------------------------
 Version: 1.3.1
 Date: 2026-10-11
   Bugfixes:
-    - Carna fog crashed the load with "sprite rectangle is outside the actual sprite size"
+    - Fixed a crash on load caused by the Carna fog sprite.
 ---------------------------------------------------------------------------------------------------
 Version: 1.3.0
 Date: 2026-10-07
   Features:
-    - Updated for Factorio 2.1, on top of Celestial Weather (Updated)
+    - Supports Factorio 2.1, on top of Celestial Weather (2.1 Fork).
+  Mods required:
+    - Celestial Weather (2.1 Fork) (new)
+  Mods incompatible:
+    - Celestial Weather Additions (new)
+  Mods removed:
+    - Celestial Weather (was required)
 ---------------------------------------------------------------------------------------------------
 Version: 1.2.1
 Date: 2026-05-06
