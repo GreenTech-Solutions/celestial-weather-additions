@@ -1,9 +1,4 @@
 ---------------------------------------------------------------------------------------------------
-Version: 1.12.1
-Date: 2026-12-08
-  Info:
-    - The changelog is rewritten in plain words for players, and every version lists the mods it made required, optional, incompatible or removed.
----------------------------------------------------------------------------------------------------
 Version: 1.12.0
 Date: 2026-12-04
   Bugfixes:
@@ -12,7 +7,7 @@ Date: 2026-12-04
 Version: 1.11.0
 Date: 2026-12-01
   Features:
-    - With Real Wind 1.0.13 or later, its gusts blow on every planet that gets weather from this mod, not only on Nauvis. They are stronger in sandstorms and on Frozeta and calmer in slow snowfall. A startup setting turns this off.
+    - Real Wind 1.0.13+ gusts blow on every planet with weather from this mod, not only Nauvis. Stronger in sandstorms and on Frozeta, calmer in slow snowfall. Startup setting to turn it off.
 ---------------------------------------------------------------------------------------------------
 Version: 1.10.0
 Date: 2026-11-30
@@ -39,7 +34,7 @@ Date: 2026-11-18
 Version: 1.7.0
 Date: 2026-11-13
   Features:
-    - A save with Celestial Weather or Celestial Weather Additions switches to this mod without leftover data.
+    - Saves with Celestial Weather or Celestial Weather Additions can switch to this mod.
 ---------------------------------------------------------------------------------------------------
 Version: 1.6.0
 Date: 2026-10-13
