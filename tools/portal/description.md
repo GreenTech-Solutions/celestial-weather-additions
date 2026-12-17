@@ -2,7 +2,7 @@
 
 Celestial Weather Next gives the planets weather you can see and hear: sandstorms on Fulgora, snowstorms on Aquilo, ash and acid rain on Vulcanus, and effects for twenty modded planets. You can turn the weather off planet by planet in the settings. Many effects also have their own switch, amount, speed or color.
 
-The weather is only for the eye and ear, apart from the clock of Paracelsin described below. It does not change recipes, research, machines or what you can build. Effects for a modded planet load only when that planet's mod is installed.
+The effects are cosmetic, except for the optional permanent night on Paracelsin described below. They do not change recipes, research, machines or what you can build. Effects for a modded planet load only when that planet's mod is installed.
 
 This is [Celestial Weather](https://mods.factorio.com/mod/celestial-weather) by Varaxia and [Celestial Weather Additions](https://mods.factorio.com/mod/celestial-weather-additions) by shibadisaster in one mod. I ported it to Factorio 2.1 and added weather for Nauvis, Cerys and Maraxsis, plus gusts from Real Wind on the other planets.
 
