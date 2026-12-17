@@ -39,7 +39,7 @@
     "celestial-weather",
     "celestial-weather-updated"
   ],
-  "description": "Static weather and visual effects for vanilla and modded planets: storms, rain, snow, dust, fog and sparks. Everything is toggleable in the settings.\nCelestial Weather by Varaxia and Celestial Weather Additions by shibadisaster in one mod, for Factorio 2.1. Replaces Celestial Weather (2.1 Fork): remove it. Setting names are unchanged.",
+  "description": "Visual weather for vanilla and modded planets: sandstorms, snowstorms, rain, ash, dust, fog and sparks. It combines Celestial Weather and Celestial Weather Additions, and the settings turn the weather off planet by planet.",
   "license": "MIT",
   "space_travel_required": true,
   "expansion_shaders_required": true
