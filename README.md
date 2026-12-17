@@ -18,11 +18,11 @@ Setting names match Celestial Weather and Celestial Weather Additions 1.2. Do no
 | --- | --- |
 | `settings.lua` | Startup settings. Requires `celestial-weather/settings.lua` first. Planet settings exist only while their planet mod is installed. With Real Rain or Real Wind, the overlapping Nauvis settings are hidden and forced off |
 | `data-updates.lua` | Runs the Celestial Weather effects, then one file per planet from `weather/`, then `compat/real-wind.lua`, then the two smoke passes from `common/` |
-| `celestial-weather/` | Celestial Weather (Varaxia, 2.1 fork by TheN8mare): settings and effects for the vanilla planets, Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures, Nix and the Paracelsin snow |
+| `celestial-weather/` | Celestial Weather (Varaxia, 2.1 fork by TheN8mare): settings and effects for Vulcanus, Fulgora, Aquilo, Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures, Nix and the Paracelsin snow |
 | `weather/` | Effects of each planet from Celestial Weather Additions and of Nauvis, Cerys and Maraxsis |
 | `common/` | Shared particle and fog templates. The engine allows 255 `trivial-smoke` prototypes in the whole game: `smoke-dedup.lua` merges identical smokes of this mod, `smoke-entities.lua` turns sparse effects (clouds, sparks, light dust) into `smoke-with-trigger` entities, and dense ones only when the game would not load otherwise |
 | `compat/real-wind.lua` | Adds the planets with weather to Real Wind's `real-wind-planets` registry with speed multipliers. An entry from another mod for the same surface wins |
-| `control.lua` | Freezes Paracelsin at night while its changes are on (it never unfreezes it when they are turned off), drops the Lua storage handed over by a predecessor without reading it (none of them used it). A Paracelsin clock frozen by Additions stays frozen |
+| `control.lua` | Freezes Paracelsin at night while both its changes and constant darkness are on (it never unfreezes it when either is turned off), drops the Lua storage handed over by a predecessor without reading it (none of them used it). A Paracelsin clock frozen by Additions stays frozen |
 | `migrated_storage.lua` | Copy of `lua/migrated_storage.lua` from factorio-mod-tools. The check fails if it differs |
 | `graphics/`, `sounds/` | Textures and the rain sound |
 | `locale/` | English, Russian and Chinese text |
