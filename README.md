@@ -1,121 +1,44 @@
+> Players: the description, downloads and discussion are on the [mod portal page](https://mods.factorio.com/mod/celestial-weather-additions-updated).
+
 # Celestial Weather Next
 
-Static weather and visual effects for vanilla and modded planets: sandstorms, snowstorms, rain, dust, ash, fog and energy sparks. Every effect can be toggled in the mod settings, and most have their own particle amount, speed or color.
+Source of the `celestial-weather-additions-updated` mod: visual weather for vanilla and modded planets in Factorio 2.1 and Space Age.
 
-This is [Celestial Weather](https://mods.factorio.com/mod/celestial-weather) and [Celestial Weather Additions](https://mods.factorio.com/mod/celestial-weather-additions) in one mod, for Factorio 2.1. Planets that are not installed are simply skipped.
+## Upstream
 
-> **Coming from Celestial Weather (2.1 Fork)?** Remove it: this mod already includes it and will not load next to it. Setting names are unchanged, so your settings carry over.
+A fork of [shibadisaster/celestial-weather-additions](https://github.com/shibadisaster/celestial-weather-additions) (remote `origin` in a local clone). The base is upstream tag `v1.2.1` (`86469ba`). The first fork commit on top of it is `d9d40bb`. The fork ports the mod to Factorio 2.1, merges in Celestial Weather by Varaxia as forked for 2.1 by TheN8mare (`celestial-weather/`, copied in and since then fixed: its planet settings show only with their planet mod, its rain no longer replaces ambient sounds, the Muluna particle amount works), adds Nauvis, Cerys and Maraxsis weather and Real Wind support, and lets saves with any of the three predecessors switch over (`migrates_from` in `info.json`).
 
-## Features
+Upstream went on separately: its 2.0 line reimplements the Celestial Weather effects under new setting names and declares this mod incompatible. Nothing from it is merged here.
 
-Vanilla planets:
+Setting names match Celestial Weather and Celestial Weather Additions 1.2. Do not rename them: player settings depend on them.
 
-* **Vulcanus**: ash, acid rain from the sulfuric acid vents, fire particles.
-* **Fulgora**: sandstorms with fog.
-* **Aquilo**: snowstorms with fog.
-* **Nauvis**, off by default, as vanilla keeps it clear: turn on any of rain and lowland fog over the lakes as on Gleba, falling leaves in forests, pollen over grasslands, golden sunsets and dawns, and wind gusts. All of it uses vanilla graphics and sounds.
+## Layout
 
-  With [Real Rain](https://mods.factorio.com/mod/real-rain) or [Real Wind](https://mods.factorio.com/mod/real-wind), Nauvis gets their weather cycle instead: this mod turns off and hides its own Nauvis rain (with Real Rain), falling leaves and wind gusts (with Real Wind). The lowland fog, pollen and golden hours stay.
+| Path | What |
+| --- | --- |
+| `settings.lua` | Startup settings. Requires `celestial-weather/settings.lua` first. Planet settings exist only while their planet mod is installed. With Real Rain or Real Wind, the overlapping Nauvis settings are hidden and forced off |
+| `data-updates.lua` | Runs the Celestial Weather effects, then one file per planet from `weather/`, then `compat/real-wind.lua`, then the two smoke passes from `common/` |
+| `celestial-weather/` | Celestial Weather (Varaxia, 2.1 fork by TheN8mare): settings and effects for the vanilla planets, Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures, Nix and the Paracelsin snow |
+| `weather/` | Effects of each planet from Celestial Weather Additions and of Nauvis, Cerys and Maraxsis |
+| `common/` | Shared particle and fog templates. The engine allows 255 `trivial-smoke` prototypes in the whole game: `smoke-dedup.lua` merges identical smokes of this mod, `smoke-entities.lua` turns sparse effects (clouds, sparks, light dust) into `smoke-with-trigger` entities, and dense ones only when the game would not load otherwise |
+| `compat/real-wind.lua` | Adds the planets with weather to Real Wind's `real-wind-planets` registry with speed multipliers. An entry from another mod for the same surface wins |
+| `control.lua` | Freezes Paracelsin at night while its changes are on (it never unfreezes it when they are turned off), drops the Lua storage handed over by a predecessor without reading it (none of them used it). A Paracelsin clock frozen by Additions stays frozen |
+| `migrated_storage.lua` | Copy of `lua/migrated_storage.lua` from factorio-mod-tools. The check fails if it differs |
+| `graphics/`, `sounds/` | Textures and the rain sound |
+| `locale/` | English, Russian and Chinese text |
+| `tools/portal/` | Mod portal page (`description.md`) and the script that publishes it |
 
-Modded planets:
+## Checks and releases
 
-* **[Moshine](https://mods.factorio.com/mod/Moshine)**: sandstorms with fog, fire particles.
-* **[Corrundum](https://mods.factorio.com/mod/corrundum)**: sandstorms with fog, acid rain.
-* **[Muluna](https://mods.factorio.com/mod/planet-muluna)**: dust.
-* **[Lignumis](https://mods.factorio.com/mod/lignumis)**: rain.
-* **Snowstorms** on Frozeta from [Secretas](https://mods.factorio.com/mod/secretas), Lemures from [Dea Dia](https://mods.factorio.com/mod/dea-dia-system) and Nix from [Metal and Stars](https://mods.factorio.com/mod/metal-and-stars).
-* **[Paracelsin](https://mods.factorio.com/mod/Paracelsin)**: a volcanic winter: black ashy snowfall and a planet that is always dark, which sets it apart from other frozen planets and fits its 0% solar power. On by default at the request of the Paracelsin author; turn it off for the plain snowstorm.
-* **[Muria](https://mods.factorio.com/mod/Muria)**: acidic fog with magenta spores from the acidophile lichens, and green acid clouds.
-* **[Rubia](https://mods.factorio.com/mod/rubia)**: much stronger wind, with fast particles that match its 300 km/h wind speed.
-* **[Vesta](https://mods.factorio.com/mod/skewer_planet_vesta)**: thicker fog and clouds, so the edge of the sea of clouds looks diffuse instead of abrupt.
-* **[Pelagos](https://mods.factorio.com/mod/pelagos)**: tropical color grading and slight caustics on the water surface.
-* **[Panglia](https://mods.factorio.com/mod/panglia_planet)**: teal clouds and dust, fog over the zones of sped-up time.
-* **[Rabbasca](https://mods.factorio.com/mod/planet-rabbasca)**: clouds, fog, dust and magenta sparks of the planet's energy field.
-* **[Cubium](https://mods.factorio.com/mod/cubium)**: clouds and blue energy sparks.
-* **[Igrys](https://mods.factorio.com/mod/Igrys)**: orange starlike particles and dust.
-* **[Khemia](https://mods.factorio.com/mod/alchemy-khemia)**: magenta starlike particles and dust.
-* **[Carna](https://mods.factorio.com/mod/carna)**: plasma fog and sparks (work in progress).
-* **[Cerys](https://mods.factorio.com/mod/Cerys-Moon-of-Fulgora)**: blue plasma arcs, aurora glow and sparks from its strong magnetic field.
-* **[Maraxsis](https://mods.factorio.com/mod/maraxsis)**: caustics on the seabed, marine snow, mist and rays of sunlight; marine snow and glowing motes in the trench.
+Checks, the load test and releases run through [factorio-mod-tools](https://github.com/GreenTech-Solutions/factorio-mod-tools) (`.github/workflows/release.yml`). Run `factorio-mod-check` locally before a pull request. A pull request with a release-triggering commit needs a `changes/<name>.<type>` fragment or the `no-notes` label (details in the factorio-mod-tools README). The release workflow writes the version and `changelog.txt`, so do not edit them by hand.
 
-With [Real Wind](https://mods.factorio.com/mod/real-wind) 1.0.13 or later, its gusts blow on the planets above too, not only on Nauvis: strong on the sandstorm planets and Frozeta, calm where snow falls slowly, with leaves and swaying trees only on Lignumis. Rubia, Muluna and Cerys keep the wind of their own mods; there is no wind under water on Maraxsis or in the near vacuum of Rabbasca. A startup setting turns it off.
+## License
 
-## Known issues
+[MIT](./LICENSE), as every mod it is made of.
 
-* Adding the mod to an existing save may make the fog move much faster. It is harmless.
+## Credits
 
-Report problems in the discussion tab or on [GitHub](https://github.com/GreenTech-Solutions/celestial-weather-additions/issues).
-
----
-
-# Previews
-
-If a video does not load, the Additions previews are also in [this album](https://imgur.com/a/celestial-weather-additions-TTQhTTf).
-
-## Vulcanus
-![Vulcanus](https://i.imgur.com/9bvDttM.mp4)
-
-## Fulgora
-![Fulgora](https://i.imgur.com/6pyP2PO.mp4)
-
-## Aquilo
-![Aquilo](https://i.imgur.com/ULYMLGi.mp4)
-
-## Moshine
-![Moshine](https://i.imgur.com/JJg1CTL.mp4)
-
-## Lignumis
-![Lignumis](https://i.imgur.com/FWrJxI4.mp4)
-
-## Paracelsin
-![Paracelsin](https://i.imgur.com/4itmLbo.mp4)
-
-## Muria
-![Muria](https://i.imgur.com/loDyPE0.mp4)
-
-## Rubia
-![Rubia](https://i.imgur.com/WWT4hEX.mp4)
-
-## Vesta
-![Vesta](https://i.imgur.com/APB3kWW.mp4)
-
-## Pelagos
-![Pelagos](https://i.imgur.com/UnIJp3r.mp4)
-
-## Panglia
-![Panglia](https://i.imgur.com/JPWXVMJ.mp4)
-
-## Rabbasca
-![Rabbasca](https://i.imgur.com/xJkLVgR.mp4)
-
-## Cubium
-![Cubium](https://i.imgur.com/Fk3SUt5.mp4)
-
-## Igrys
-![Igrys](https://i.imgur.com/O7uwsK9.mp4)
-
-## Khemia
-![Khemia](https://i.imgur.com/zUbejwJ.mp4)
-
-## Cerys
-![Cerys](https://i.imgur.com/Xux1xcF.mp4)
-
-## Maraxsis
-![Maraxsis](https://i.imgur.com/kd5HMMM.mp4)
-
-## Maraxsis trench
-![Maraxsis trench](https://i.imgur.com/ZShuR9L.mp4)
-
----
-
-# Credits
-
-* [Varaxia](https://mods.factorio.com/user/Varaxia): the original [Celestial Weather](https://mods.factorio.com/mod/celestial-weather), the weather of the vanilla planets and of Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures and Nix, and its textures and rain sound.
-* [shibadisaster](https://mods.factorio.com/user/shibadisaster): [Celestial Weather Additions](https://mods.factorio.com/mod/celestial-weather-additions), the effects for Paracelsin, Muria, Rubia, Vesta, Pelagos, Panglia, Rabbasca, Cubium, Igrys, Khemia and Carna, and the thumbnail (based on the Panglia and Vesta starmap icons).
-* [TheN8mare](https://mods.factorio.com/user/TheN8mare): [Celestial Weather (2.1 Fork)](https://mods.factorio.com/mod/celestial-weather-updated), which kept Celestial Weather alive on Factorio 2.1.
-* [Deadpoolweid](https://mods.factorio.com/user/Deadpoolweid): the 2.1 update of Celestial Weather Additions, the merge into one mod, the effects for Cerys and Maraxsis, and its maintenance.
-* lyx_kljk: the Chinese translation of Celestial Weather.
-* The Foundry members, who helped Varaxia figure out modding.
-* Some effects were made with [mebiusbox's EffectTextureMaker](https://mebiusbox.github.io/contents/EffectTextureMaker/).
-
-MIT license, as all the mods it is made of. Source: [GreenTech-Solutions/celestial-weather-additions](https://github.com/GreenTech-Solutions/celestial-weather-additions).
+- Varaxia, the author of Celestial Weather
+- shibadisaster, the author of Celestial Weather Additions
+- TheN8mare for the 2.1 fork of Celestial Weather
+- lyx_kljk for the Chinese translation of Celestial Weather
