@@ -20,7 +20,7 @@ The seabed of Maraxsis:
 
 ## Before you install
 
-Paracelsin's volcanic winter keeps the planet at midnight by default. To keep its day and night, turn off "Paracelsin: enable constant darkness" before you first load a save with this mod. Turning it off later does not bring the day back in that save.
+Paracelsin's volcanic winter keeps the planet at midnight by default. To keep its day and night, turn off "Paracelsin: enable constant darkness".
 
 You can add the mod to an existing save. The Nauvis effects of this mod are off until you turn them on in the settings.
 
@@ -72,7 +72,7 @@ All of them are startup settings. Settings for a modded planet show only when th
 
 This covers Celestial Weather, Celestial Weather (2.1 Fork) and Celestial Weather Additions. None of them can run next to this mod.
 
-Use Factorio 2.1.18 or later. Back up your save, turn off the old mod and turn on this one before loading. If Additions made Paracelsin dark in that save, it stays dark.
+Use Factorio 2.1.18 or later. Back up your save, turn off the old mod and turn on this one before loading.
 
 Settings carry over from Celestial Weather, its 2.1 fork and every version of Celestial Weather Additions, with two exceptions. Additions 1.3 and 2.0 have a setting that removes the snow of the Paracelsin mod itself, and this mod has none. Here "Paracelsin: replace snow with ash particles" only recolors the snowstorm of this mod. Additions 2.0 also has its own settings for Vulcanus, Fulgora, Aquilo, Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures and Nix. This mod uses the Celestial Weather settings for those planets, so look through them after switching.
 

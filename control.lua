@@ -30,7 +30,22 @@ local function drop_original_storage()
     end
 end
 
-script.on_configuration_changed(drop_original_storage)
+---@param surface LuaSurface?
+local function release_paracelsin_clock(surface)
+    if settings.startup["shibadisaster-cwa-enable-paracelsin-changes"].value
+        and settings.startup["shibadisaster-cwa-paracelsin-always-dark"].value then
+        return
+    end
+
+    if surface and surface.freeze_daytime == true and surface.daytime == 0.5 then
+        surface.freeze_daytime = false
+    end
+end
+
+script.on_configuration_changed(function()
+    drop_original_storage()
+    release_paracelsin_clock(game.surfaces["paracelsin"])
+end)
 
 -- modify existing planets on load/save creation
 script.on_init(function()
@@ -38,6 +53,7 @@ script.on_init(function()
     for _, surface in pairs(game.surfaces) do
         modify_surface_visuals(surface)
     end
+    release_paracelsin_clock(game.surfaces["paracelsin"])
 end)
 
 -- modify surfaces that get created
