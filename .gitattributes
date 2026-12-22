@@ -15,3 +15,4 @@ README.md export-ignore
 .luacheckrc export-ignore
 .emmyrc.json export-ignore
 tools export-ignore
+tests export-ignore
