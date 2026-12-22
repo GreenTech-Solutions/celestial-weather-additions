@@ -1,8 +1,8 @@
 -- The engine allows at most 255 trivial-smoke prototypes in the whole game ("Reached id limit for trivial-smoke"),
--- while entities share a limit of 65535. A smoke-with-trigger entity has the same fields as a trivial-smoke and the
--- "create-smoke" effect the same as "create-trivial-smoke", so the look does not change. An entity costs more to
--- update, so only the sparse effects move: clouds, sparks, light dust. Dense ones (snowfall, sand storms) stay
--- trivial-smokes; they move too only when the game would not load otherwise.
+-- while entities share a limit of 65535. smoke-with-trigger does not apply start_scale or end_scale, so only smoke
+-- prototypes with both scales equal to 1 are normally converted. If more room is needed, the remaining effects at
+-- scale 1 move first without changing their appearance; effects at other scales move only afterward, and their
+-- on-screen size changes.
 -- Measured in 2.1.25, 200 smokes a tick with 600 ticks of life: trivial-smoke +0.03 ms, entity +3.6 ms a tick;
 -- 3000 entities alive cost about 0.03 ms.
 
@@ -116,28 +116,50 @@ function smoke_entities.run(before)
         return a < b
     end)
 
-    local sparse, dense = {}, {}
+    local sparse = {}
+    local forced_scale_one, forced_other_scale = {}, {}
     for _, name in ipairs(own) do
-        table.insert(alive[name] <= SPARSE_ALIVE and sparse or dense, name)
+        local smoke = smokes[name]
+        local scale_one = (smoke.start_scale or 1) == 1 and (smoke.end_scale or 1) == 1
+        if scale_one and alive[name] <= SPARSE_ALIVE then
+            table.insert(sparse, name)
+            table.insert(forced_scale_one, name)
+        elseif scale_one then
+            table.insert(forced_scale_one, name)
+        else
+            table.insert(forced_other_scale, name)
+        end
     end
     local moved = convert(sparse)
 
-    -- still over the limit: the game would not load, so the lightest of the dense ones move too
+    -- still over the limit: the game would not load, so try every untranslated effect
     local forced = {}
     local over = table_size(smokes) - LIMIT
     if over > 0 then
-        for _, name in ipairs(dense) do
+        for _, candidates in ipairs({ forced_scale_one, forced_other_scale }) do
+            for _, name in ipairs(candidates) do
+                if over <= 0 then break end
+                if not moved[name] then
+                    local converted = convert({ name })
+                    if converted[name] then
+                        moved[name] = true
+                        table.insert(forced, name)
+                        over = table_size(smokes) - LIMIT
+                        if candidates == forced_other_scale then
+                            log("celestial-weather-additions-updated: forced " .. name
+                                .. " to smoke-with-trigger; its on-screen size will change")
+                        end
+                    end
+                end
+            end
             if over <= 0 then break end
-            table.insert(forced, name)
-            over = over - 1
         end
-        for name in pairs(convert(forced)) do moved[name] = true end
     end
 
     log("celestial-weather-additions-updated: " .. table_size(moved) .. " smokes became entities, "
         .. table_size(smokes) .. " trivial-smoke prototypes left (limit " .. LIMIT .. ")")
     if #forced > 0 then
-        log("celestial-weather-additions-updated: over the trivial-smoke limit, dense smokes became entities too: "
+        log("celestial-weather-additions-updated: over the trivial-smoke limit, additional smokes became entities: "
             .. table.concat(forced, ", "))
     end
     if table_size(smokes) > LIMIT then
