@@ -82,7 +82,7 @@ end
 -- a fixed size moves, with the size in the animation
 do
     local trivial, entities, planet = run({
-        spark = { start_scale = 0.25, end_scale = 0.25, animation = { filename = "a.png", shift = { -0.5, 1 } } },
+        spark = { start_scale = 0.25, end_scale = 0.25, spread_duration = 900, animation = { filename = "a.png", shift = { -0.5, 1 } } },
         dust = { start_scale = 2, end_scale = 2, animation = { filename = "a.png", scale = 1.5,
             shift = { x = 1, y = -2 } } },
     })
@@ -94,6 +94,7 @@ do
     check(dust.animation.scale == 3, "the animation's own scale is lost")
     check(dust.animation.shift[1] == 2 and dust.animation.shift[2] == -4, "a shift with x and y is not scaled")
     check(spark.start_scale == 1 and spark.end_scale == 1, "the scales stay on the entity")
+    check(spark.spread_duration == 0, "a fixed-size smoke still grows from nothing")
     check(spark.glow_animation == nil, "a glow animation appeared")
     local effect = planet.player_effects[1].action_delivery.source_effects
     check(effect.type == "create-smoke" and effect.entity_name == "dust", "the planet still makes a trivial smoke")
@@ -103,12 +104,12 @@ end
 do
     local animation = { filename = "a.png", shift = { 1, 1 } }
     local trivial, entities = run({
-        growing = { start_scale = 3, end_scale = 5, animation = animation },
+        growing = { start_scale = 3, end_scale = 5, spread_duration = 400, animation = animation },
         start_only = { start_scale = 2, animation = animation },
         end_only = { end_scale = 2, animation = animation },
         zero = { start_scale = 0, end_scale = 0, animation = animation },
         negative = { start_scale = -1, end_scale = -1, animation = animation },
-        dense = { start_scale = 2, end_scale = 2, duration = 2000, animation = animation },
+        dense = { start_scale = 2, end_scale = 2, duration = 2000, spread_duration = 400, animation = animation },
     })
     check(next(entities) == nil, "a smoke that cannot keep its look became an entity")
     for _, name in ipairs({ "growing", "start_only", "end_only", "zero", "negative", "dense" }) do
@@ -117,18 +118,22 @@ do
     check(animation.scale == nil and animation.shift[1] == 1, "the animation of a trivial smoke changed")
     check(trivial.growing.start_scale == 3 and trivial.growing.end_scale == 5, "the growing smoke lost its scales")
     check(trivial.dense.start_scale == 2 and trivial.dense.end_scale == 2, "the dense smoke lost its scales")
+    check(trivial.growing.spread_duration == 400 and trivial.dense.spread_duration == 400,
+        "a trivial smoke lost its spread duration")
 end
 
 -- a smoke at scale 1, written or not, moves with its animation as it was
 do
     local animation = { filename = "a.png", shift = { 1, 1 } }
     local _, entities = run({
-        written = { start_scale = 1, end_scale = 1, animation = animation },
-        unwritten = { animation = animation },
+        written = { start_scale = 1, end_scale = 1, spread_duration = 400, animation = animation },
+        unwritten = { spread_duration = 400, animation = animation },
     })
     check(entities.written.animation == animation and entities.unwritten.animation == animation,
         "an animation at scale 1 was replaced")
     check(animation.scale == nil, "an animation at scale 1 was scaled")
+    check(entities.written.spread_duration == 0 and entities.unwritten.spread_duration == 0,
+        "a smoke at scale 1 still grows from nothing")
 end
 
 -- an animation another prototype uses too stays as it was
@@ -191,9 +196,11 @@ do
     local others = {}
     for index = 1, 255 do others["base_" .. index] = { duration = 1 } end
     local animation = { filename = "a.png" }
-    local _, entities = run({ growing = { start_scale = 3, end_scale = 5, animation = animation } }, others)
+    local _, entities = run(
+        { growing = { start_scale = 3, end_scale = 5, spread_duration = 400, animation = animation } }, others)
     check(entities.growing.animation == animation and animation.scale == nil, "a changing size was baked")
     check(entities.growing.start_scale == 3 and entities.growing.end_scale == 5, "a changing size lost its scales")
+    check(entities.growing.spread_duration == 400, "a changing size lost its spread duration")
 end
 
 -- identical smokes are merged first, the kept one is scaled once

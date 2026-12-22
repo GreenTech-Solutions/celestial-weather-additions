@@ -3,6 +3,7 @@
 -- one fixed size gets that scale multiplied into its animation before it is converted. Growing and shrinking smokes
 -- stay trivial. If more room is needed, the remaining fixed-size effects move first without changing their
 -- appearance; the others move only afterward, and their on-screen size changes.
+-- smoke-with-trigger also grows from nothing over spread_duration, so a converted fixed-size smoke gets 0.
 -- Measured in 2.1.25, 200 smokes a tick with 600 ticks of life: trivial-smoke +0.03 ms, entity +3.6 ms a tick;
 -- 3000 entities alive cost about 0.03 ms.
 
@@ -88,11 +89,14 @@ local function scaled_animation(animation, factor)
     return result
 end
 
--- moves a fixed scale from the smoke into its animations, which smoke-with-trigger does apply
+-- makes the entity look like the fixed-size smoke: no growth, and the scale moves into the animations, which
+-- smoke-with-trigger does apply
 ---@param smoke table
 local function bake_scale(smoke)
     local factor = fixed_scale(smoke)
-    if not factor or factor == 1 then return end
+    if not factor then return end
+    smoke.spread_duration = 0
+    if factor == 1 then return end
     smoke.animation = scaled_animation(smoke.animation, factor)
     smoke.glow_animation = scaled_animation(smoke.glow_animation, factor)
     smoke.start_scale = 1
