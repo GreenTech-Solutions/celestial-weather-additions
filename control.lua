@@ -32,12 +32,17 @@ end
 
 ---@param surface LuaSurface?
 local function release_paracelsin_clock(surface)
-    if settings.startup["shibadisaster-cwa-enable-paracelsin-changes"].value
-        and settings.startup["shibadisaster-cwa-paracelsin-always-dark"].value then
+    local enable_changes = settings.startup["shibadisaster-cwa-enable-paracelsin-changes"]
+    local always_dark = settings.startup["shibadisaster-cwa-paracelsin-always-dark"]
+    if not surface or not enable_changes or not always_dark then
         return
     end
 
-    if surface and surface.freeze_daytime == true and surface.daytime == 0.5 then
+    if enable_changes.value and always_dark.value then
+        return
+    end
+
+    if surface.freeze_daytime == true and surface.daytime == 0.5 then
         surface.freeze_daytime = false
     end
 end
