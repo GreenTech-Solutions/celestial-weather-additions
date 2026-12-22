@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.12.5
+Date: 2026-12-22
+  Bugfixes:
+    - Fixed dust, ash and fire particles drawn too small on several planets
+    - More weather effects no longer use up the game's limit of 255 smoke types
+---------------------------------------------------------------------------------------------------
 Version: 1.12.4
 Date: 2026-12-22
   Bugfixes:
