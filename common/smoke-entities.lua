@@ -1,8 +1,8 @@
 -- The engine allows at most 255 trivial-smoke prototypes in the whole game ("Reached id limit for trivial-smoke"),
 -- while entities share a limit of 65535. smoke-with-trigger does not apply start_scale or end_scale, so only smoke
--- prototypes with both scales equal to 1 are normally converted. Sparse effects (clouds, sparks, light dust) are
--- preferred because entities cost more to update; other effects move only when the game would not load otherwise,
--- and their on-screen size changes.
+-- prototypes with both scales equal to 1 are normally converted. If more room is needed, the remaining effects at
+-- scale 1 move first without changing their appearance; effects at other scales move only afterward, and their
+-- on-screen size changes.
 -- Measured in 2.1.25, 200 smokes a tick with 600 ticks of life: trivial-smoke +0.03 ms, entity +3.6 ms a tick;
 -- 3000 entities alive cost about 0.03 ms.
 
