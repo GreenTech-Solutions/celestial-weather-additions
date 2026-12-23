@@ -1,4 +1,5 @@
 local common_effects = require("common.common-effects")
+local particle_amount = require("common.particle-amount")
 
 local function premultiply_alpha(color)
     local red = color.r or color[1]
@@ -61,7 +62,7 @@ local function add_particle_effect(player_effects, effect)
     if effect.repeat_count then
         source_effects.repeat_count = effect.repeat_count
     end
-    table.insert(player_effects, trigger)
+    particle_amount.add(player_effects, trigger, effect.amount_setting and settings.startup[effect.amount_setting].value or 1)
 end
 
 local function get_player_effects(planet)
@@ -164,6 +165,7 @@ local planets = {
         effects = {
             {
                 setting = "cwn-maraxsis-trench-marine-snow",
+                amount_setting = "cwn-maraxsis-trench-amount",
                 name = "cwn-maraxsis-trench-marine-snow",
                 filename = "__core__/graphics/light-small.png",
                 size = 150,
@@ -181,6 +183,7 @@ local planets = {
             },
             {
                 setting = "cwn-maraxsis-trench-motes",
+                amount_setting = "cwn-maraxsis-trench-amount",
                 name = "cwn-maraxsis-trench-motes",
                 filename = "__core__/graphics/light-small.png",
                 size = 150,

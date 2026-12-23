@@ -1,4 +1,5 @@
 local common_effects = require("common.common-effects")
+local particle_amount = require("common.particle-amount")
 
 ------ PANGLIA ------
 if true then
@@ -28,7 +29,7 @@ if true then
         panglia_weather_sparks.action_delivery.source_effects.repeat_count = 1
         panglia_weather_sparks.action_delivery.source_effects.probability = 0.4
 
-        table.insert(panglia_effects, panglia_weather_sparks)
+        particle_amount.add(panglia_effects, panglia_weather_sparks, settings.startup["cwn-panglia-sparks-amount"].value)
     end
 
 
@@ -56,7 +57,7 @@ if true then
         panglia_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         panglia_weather_sparks_small.action_delivery.source_effects.probability = 0.8
 
-        table.insert(panglia_effects, panglia_weather_sparks_small)
+        particle_amount.add(panglia_effects, panglia_weather_sparks_small, settings.startup["cwn-panglia-sparks-amount"].value)
     end
 
 
@@ -84,7 +85,7 @@ if true then
         panglia_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         panglia_weather_sparks_large.action_delivery.source_effects.probability = 0.4
 
-        table.insert(panglia_effects, panglia_weather_sparks_large)
+        particle_amount.add(panglia_effects, panglia_weather_sparks_large, settings.startup["cwn-panglia-sparks-amount"].value)
     end
 
 

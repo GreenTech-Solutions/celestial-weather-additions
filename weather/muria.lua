@@ -1,4 +1,5 @@
 local common_effects = require("common.common-effects")
+local particle_amount = require("common.particle-amount")
 
 ------ MURIA ------
 if true then
@@ -27,7 +28,7 @@ if true then
         muria_large_acid_spore.color = settings.startup["shibadisaster-cwa-muria-spore-color"].value
         muria_large_acid_spore.animation.filename = "__celestial-weather-additions-updated__/graphics/entity/fire-particles.png"
         muria_large_acid_spore.start_scale = 0.0
-        muria_large_acid_spore.end_scale = 2.0
+        muria_large_acid_spore.end_scale = 2.0 * settings.startup["cwn-muria-spores-size"].value
         muria_large_acid_spore.movement_slow_down_factor = 1.0
         data:extend({muria_large_acid_spore})
 
@@ -36,7 +37,7 @@ if true then
         muria_small_acid_spore.color = settings.startup["shibadisaster-cwa-muria-spore-color"].value
         muria_small_acid_spore.animation.filename = "__celestial-weather-additions-updated__/graphics/entity/fire-particles.png"
         muria_small_acid_spore.start_scale = 0.0
-        muria_small_acid_spore.end_scale = 1.0
+        muria_small_acid_spore.end_scale = 1.0 * settings.startup["cwn-muria-spores-size"].value
         muria_small_acid_spore.movement_slow_down_factor = 1.0
         data:extend({muria_small_acid_spore})
 
@@ -45,7 +46,7 @@ if true then
         muria_very_small_acid_spore.color = settings.startup["shibadisaster-cwa-muria-spore-color"].value
         muria_very_small_acid_spore.animation.filename = "__celestial-weather-additions-updated__/graphics/entity/fire-particles.png"
         muria_very_small_acid_spore.start_scale = 0.0
-        muria_very_small_acid_spore.end_scale = 0.3
+        muria_very_small_acid_spore.end_scale = 0.3 * settings.startup["cwn-muria-spores-size"].value
         muria_very_small_acid_spore.movement_slow_down_factor = 1.0
         data:extend({muria_very_small_acid_spore})
 
@@ -71,9 +72,9 @@ if true then
         muria_weather_very_small_acid.action_delivery.source_effects.repeat_count = 1
         muria_weather_very_small_acid.action_delivery.source_effects.probability = 1.0
 
-        table.insert(muria_effects, muria_weather_large_acid)
-        table.insert(muria_effects, muria_weather_small_acid)
-        table.insert(muria_effects, muria_weather_very_small_acid)
+        particle_amount.add(muria_effects, muria_weather_large_acid, settings.startup["cwn-muria-spores-amount"].value)
+        particle_amount.add(muria_effects, muria_weather_small_acid, settings.startup["cwn-muria-spores-amount"].value)
+        particle_amount.add(muria_effects, muria_weather_very_small_acid, settings.startup["cwn-muria-spores-amount"].value)
     end
 
 
