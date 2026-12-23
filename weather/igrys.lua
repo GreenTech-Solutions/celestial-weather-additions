@@ -1,4 +1,5 @@
 local common_effects = require("common.common-effects")
+local particle_amount = require("common.particle-amount")
 
 ------ IGRYS ------
 if true then
@@ -73,8 +74,8 @@ if true then
         local igrys_sparks = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         igrys_sparks.name = "igrys_sparks"
         igrys_sparks.color = {1.0, 0.75, 0.5}
-        igrys_sparks.start_scale = 0.25
-        igrys_sparks.end_scale = 0.25
+        igrys_sparks.start_scale = 0.25 * settings.startup["cwn-igrys-sparkles-size"].value
+        igrys_sparks.end_scale = 0.25 * settings.startup["cwn-igrys-sparkles-size"].value
         igrys_sparks.duration = 60
         igrys_sparks.fade_in_duration = 20
         igrys_sparks.fade_away_duration = 20
@@ -94,7 +95,7 @@ if true then
         igrys_weather_sparks.action_delivery.source_effects.repeat_count = 1
         igrys_weather_sparks.action_delivery.source_effects.probability = 0.2
 
-        table.insert(igrys_effects, igrys_weather_sparks)
+        particle_amount.add(igrys_effects, igrys_weather_sparks, settings.startup["cwn-igrys-sparkles-amount"].value)
     end
 
 
@@ -102,8 +103,8 @@ if true then
         local igrys_sparks_small = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         igrys_sparks_small.name = "igrys_sparks_small"
         igrys_sparks_small.color = settings.startup["shibadisaster-cwa-igrys-sparkles-color"].value
-        igrys_sparks_small.start_scale = 0.1
-        igrys_sparks_small.end_scale = 0.1
+        igrys_sparks_small.start_scale = 0.1 * settings.startup["cwn-igrys-sparkles-size"].value
+        igrys_sparks_small.end_scale = 0.1 * settings.startup["cwn-igrys-sparkles-size"].value
         igrys_sparks_small.duration = 60
         igrys_sparks_small.fade_in_duration = 20
         igrys_sparks_small.fade_away_duration = 20
@@ -123,7 +124,7 @@ if true then
         igrys_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         igrys_weather_sparks_small.action_delivery.source_effects.probability = 0.4
 
-        table.insert(igrys_effects, igrys_weather_sparks_small)
+        particle_amount.add(igrys_effects, igrys_weather_sparks_small, settings.startup["cwn-igrys-sparkles-amount"].value)
     end
 
 
@@ -131,8 +132,8 @@ if true then
         local igrys_sparks_large = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         igrys_sparks_large.name = "igrys_sparks_large"
         igrys_sparks_large.color = settings.startup["shibadisaster-cwa-igrys-sparkles-color"].value
-        igrys_sparks_large.start_scale = 0.5
-        igrys_sparks_large.end_scale = 0.5
+        igrys_sparks_large.start_scale = 0.5 * settings.startup["cwn-igrys-sparkles-size"].value
+        igrys_sparks_large.end_scale = 0.5 * settings.startup["cwn-igrys-sparkles-size"].value
         igrys_sparks_large.duration = 60
         igrys_sparks_large.fade_in_duration = 20
         igrys_sparks_large.fade_away_duration = 20
@@ -152,7 +153,7 @@ if true then
         igrys_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         igrys_weather_sparks_large.action_delivery.source_effects.probability = 0.2
 
-        table.insert(igrys_effects, igrys_weather_sparks_large)
+        particle_amount.add(igrys_effects, igrys_weather_sparks_large, settings.startup["cwn-igrys-sparkles-amount"].value)
     end
 
 

@@ -1,4 +1,5 @@
 local common_effects = require("common.common-effects")
+local particle_amount = require("common.particle-amount")
 
 ------ KHEMIA ------
 if true then
@@ -26,8 +27,8 @@ if true then
         local khemia_sparks = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         khemia_sparks.name = "khemia_sparks"
         khemia_sparks.color = settings.startup["shibadisaster-cwa-khemia-sparkles-color"].value
-        khemia_sparks.start_scale = 0.25
-        khemia_sparks.end_scale = 0.25
+        khemia_sparks.start_scale = 0.25 * settings.startup["cwn-khemia-sparkles-size"].value
+        khemia_sparks.end_scale = 0.25 * settings.startup["cwn-khemia-sparkles-size"].value
         khemia_sparks.duration = 60
         khemia_sparks.fade_in_duration = 20
         khemia_sparks.fade_away_duration = 20
@@ -46,7 +47,7 @@ if true then
         khemia_weather_sparks.action_delivery.source_effects.repeat_count = 1
         khemia_weather_sparks.action_delivery.source_effects.probability = 0.2
 
-        table.insert(khemia_effects, khemia_weather_sparks)
+        particle_amount.add(khemia_effects, khemia_weather_sparks, settings.startup["cwn-khemia-sparkles-amount"].value)
     end
 
 
@@ -54,8 +55,8 @@ if true then
         local khemia_sparks_small = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         khemia_sparks_small.name = "khemia_sparks_small"
         khemia_sparks_small.color = settings.startup["shibadisaster-cwa-khemia-sparkles-color"].value
-        khemia_sparks_small.start_scale = 0.1
-        khemia_sparks_small.end_scale = 0.1
+        khemia_sparks_small.start_scale = 0.1 * settings.startup["cwn-khemia-sparkles-size"].value
+        khemia_sparks_small.end_scale = 0.1 * settings.startup["cwn-khemia-sparkles-size"].value
         khemia_sparks_small.duration = 60
         khemia_sparks_small.fade_in_duration = 20
         khemia_sparks_small.fade_away_duration = 20
@@ -74,7 +75,7 @@ if true then
         khemia_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         khemia_weather_sparks_small.action_delivery.source_effects.probability = 0.2
 
-        table.insert(khemia_effects, khemia_weather_sparks_small)
+        particle_amount.add(khemia_effects, khemia_weather_sparks_small, settings.startup["cwn-khemia-sparkles-amount"].value)
     end
 
 
@@ -82,8 +83,8 @@ if true then
         local khemia_sparks_large = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         khemia_sparks_large.name = "khemia_sparks_large"
         khemia_sparks_large.color = settings.startup["shibadisaster-cwa-khemia-sparkles-color"].value
-        khemia_sparks_large.start_scale = 0.4
-        khemia_sparks_large.end_scale = 0.4
+        khemia_sparks_large.start_scale = 0.4 * settings.startup["cwn-khemia-sparkles-size"].value
+        khemia_sparks_large.end_scale = 0.4 * settings.startup["cwn-khemia-sparkles-size"].value
         khemia_sparks_large.duration = 60
         khemia_sparks_large.fade_in_duration = 20
         khemia_sparks_large.fade_away_duration = 20
@@ -102,7 +103,7 @@ if true then
         khemia_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         khemia_weather_sparks_large.action_delivery.source_effects.probability = 0.2
 
-        table.insert(khemia_effects, khemia_weather_sparks_large)
+        particle_amount.add(khemia_effects, khemia_weather_sparks_large, settings.startup["cwn-khemia-sparkles-amount"].value)
     end
 
     

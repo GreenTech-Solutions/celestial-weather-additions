@@ -1,3 +1,5 @@
+local particle_amount = require("common.particle-amount")
+
 -- Nauvis: Gleba's rain and lowland fog, off by default. Vanilla assets only.
 local nauvis = data.raw["planet"]["nauvis"]
 if not nauvis then return end
@@ -22,7 +24,6 @@ if settings.startup["cwn-nauvis-rain"].value then
     -- the rain of Gleba (space-age/prototypes/planet/planet.lua, player_effects), with an adjustable amount
     local rain = {
         type = "cluster",
-        cluster_count = settings.startup["cwn-nauvis-rain-amount"].value,
         distance = 8,
         distance_deviation = 8,
         action_delivery = {
@@ -49,7 +50,7 @@ if settings.startup["cwn-nauvis-rain"].value then
     elseif effects.type then
         effects = {effects}
     end
-    table.insert(effects, rain)
+    particle_amount.add_count(effects, rain, settings.startup["cwn-nauvis-rain-amount"].value)
     nauvis.player_effects = effects
     nauvis.ticks_between_player_effects = nauvis.ticks_between_player_effects or 1
 

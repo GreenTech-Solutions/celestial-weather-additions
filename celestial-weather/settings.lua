@@ -78,6 +78,60 @@ data:extend({
 		setting_type = "startup",
 		default_value = 0.04,
 		order = "j",
+	},
+	{
+		type = "double-setting",
+		name = "fulgora-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "a"
+	},
+	{
+		type = "double-setting",
+		name = "aquilo-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "d"
+	},
+	{
+		type = "int-setting",
+		name = "vulcanus-ash-particle-amount",
+		setting_type = "startup",
+		default_value = 2,
+		minimum_value = 1,
+		maximum_value = 30,
+		order = "j"
+	},
+	{
+		type = "int-setting",
+		name = "vulcanus-rain-particle-amount",
+		setting_type = "startup",
+		default_value = 2,
+		minimum_value = 1,
+		maximum_value = 30,
+		order = "j"
+	},
+	{
+		type = "int-setting",
+		name = "vulcanus-fire-particle-amount",
+		setting_type = "startup",
+		default_value = 2,
+		minimum_value = 1,
+		maximum_value = 30,
+		order = "j"
+	},
+	{
+		type = "double-setting",
+		name = "vulcanus-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "j"
 	}
 })
 
@@ -115,6 +169,18 @@ data:extend({
 		order = "b",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "moshine-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "b"
+	}
+	})
 end
 
 if mods["corrundum"] then
@@ -151,6 +217,34 @@ data:extend({
 		order = "c",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "corrundum-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "c"
+	},
+	{
+		type = "int-setting",
+		name = "corrundum-rain-particle-amount",
+		setting_type = "startup",
+		default_value = 8,
+		minimum_value = 1,
+		maximum_value = 30,
+		order = "c"
+	},
+	{
+		type = "color-setting",
+		name = "corrundum-sand-color",
+		setting_type = "startup",
+		default_value = {0.494, 0.380, 0.290},
+		order = "c"
+	}
+	})
 end
 
 if mods["secretas"] then
@@ -175,6 +269,18 @@ data:extend({
 		order = "d",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "frozeta-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "d"
+	}
+	})
 end
 
 if mods["Paracelsin"] then
@@ -199,6 +305,18 @@ data:extend({
 		order = "e",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "paracelsin-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "e"
+	}
+	})
 end
 
 if mods["dea-dia-system"] then
@@ -223,6 +341,18 @@ data:extend({
 		order = "f",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "lemures-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "f"
+	}
+	})
 end
 
 if mods["metal-and-stars"] then
@@ -247,6 +377,18 @@ data:extend({
 		order = "g",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "nix-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "g"
+	}
+	})
 end
 
 if mods["planet-muluna"] then
@@ -289,4 +431,25 @@ data:extend({
 		order = "i",
 	},
 })
+
+	data:extend({
+	{
+		type = "double-setting",
+		name = "lignumis-fog-speed",
+		setting_type = "startup",
+		default_value = 1,
+		minimum_value = 0,
+		maximum_value = 10,
+		order = "i"
+	},
+	{
+		type = "int-setting",
+		name = "lignumis-particle-amount",
+		setting_type = "startup",
+		default_value = 10,
+		minimum_value = 1,
+		maximum_value = 30,
+		order = "i"
+	}
+	})
 end

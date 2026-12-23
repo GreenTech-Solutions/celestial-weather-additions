@@ -44,6 +44,18 @@ if mods["rubia"] then
             order = "a3"
         }
     })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-rubia-particle-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "a1a"
+        }
+    })
 end
 
 
@@ -232,6 +244,27 @@ if mods["Muria"] then
             order = "c8"
         }
     })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-muria-spores-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "c7a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-muria-spores-size",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "c7b"
+        }
+    })
 end
 
 
@@ -308,6 +341,27 @@ if mods["cubium"] then
             order = "e3"
         }
     })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-cubium-sparks-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "e3a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-cubium-sparks-size",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "e3b"
+        }
+    })
 end
 
 
@@ -369,6 +423,36 @@ if mods["planet-rabbasca"] then
             setting_type = "startup",
             default_value = true,
             order = "f5"
+        }
+    })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-rabbasca-sparks-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "f3a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-rabbasca-sparks-size",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "f3b"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-rabbasca-fog-speed",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 10,
+            order = "f4a"
         }
     })
 end
@@ -444,6 +528,18 @@ if mods["panglia_planet"] then
             order = "g6"
         }
     })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-panglia-sparks-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "g2a"
+        }
+    })
 end
 
 
@@ -515,6 +611,27 @@ if mods["Igrys"] then
             setting_type = "startup",
             default_value = true,
             order = "h6"
+        }
+    })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-igrys-sparkles-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "h5a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-igrys-sparkles-size",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "h5b"
         }
     })
 end
@@ -590,6 +707,27 @@ if mods["alchemy-khemia"] then
             order = "i6"
         }
     })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-khemia-sparkles-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "i3a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-khemia-sparkles-size",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "i3b"
+        }
+    })
 end
 
 
@@ -641,6 +779,16 @@ if mods["pelagos"] then
             setting_type = "startup",
             default_value = false,
             order = "j4"
+        }
+    })
+
+    data:extend({
+        {
+            type = "color-setting",
+            name = "cwn-pelagos-water-ripples-color",
+            setting_type = "startup",
+            default_value = {224.0/255.0, 224.0/255.0, 1.0, 1.0},
+            order = "j4a"
         }
     })
 end
@@ -838,6 +986,18 @@ if mods["maraxsis"] then
             setting_type = "startup",
             default_value = true,
             order = "m6"
+        }
+    })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-maraxsis-trench-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "m6a"
         }
     })
 end

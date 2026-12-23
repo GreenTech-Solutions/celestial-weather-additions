@@ -70,8 +70,8 @@ if true then
     
     if settings.startup["shibadisaster-cwa-pelagos-enable-water-ripples"].value then
         local pelagos_fog = table.deepcopy(common_effects.fog)
-        pelagos_fog.color1 = {224.0/255.0, 224.0/255.0, 255.0/255.0}
-        pelagos_fog.color2 = {224.0/255.0, 224.0/255.0, 255.0/255.0}
+        pelagos_fog.color1 = settings.startup["cwn-pelagos-water-ripples-color"].value
+        pelagos_fog.color2 = settings.startup["cwn-pelagos-water-ripples-color"].value
         pelagos_fog.tick_factor = 0.000005
         pelagos_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/vfx/caustics-fog.png"
         if settings.startup["shibadisaster-cwa-pelagos-larger-water-ripples"].value then

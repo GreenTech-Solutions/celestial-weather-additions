@@ -1,4 +1,5 @@
 local common_effects = require("common.common-effects")
+local particle_amount = require("common.particle-amount")
 
 ------ RUBIA ------
 if true then
@@ -21,10 +22,20 @@ if true then
 
     -- change speed of built-in effects
     local rubia_effects = table.deepcopy(data.raw["planet"]["rubia"].player_effects) or {}
+    if rubia_effects.type then rubia_effects = {rubia_effects} end
 
+    local amount = tonumber(settings.startup["cwn-rubia-particle-amount"].value) or 0
+    local adjusted_effects = {}
     for _, effect in ipairs(rubia_effects) do
-        effect.action_delivery.source_effects.speed_multiplier = 10.0 * settings.startup["shibadisaster-cwa-rubia-particle-speed"].value
+        local has_smoke = false
+        particle_amount.each_smoke(effect, function(smoke)
+            has_smoke = true
+            smoke.speed_multiplier = 10.0 * settings.startup["shibadisaster-cwa-rubia-particle-speed"].value
+            if amount > 0 then particle_amount.scale(smoke, amount) end
+        end)
+        if amount > 0 or not has_smoke then table.insert(adjusted_effects, effect) end
     end
+    rubia_effects = adjusted_effects
 
 
 
@@ -119,7 +130,5 @@ if true then
         table.insert(rubia_effects, rubia_weather_dust)
     end
 
-    if #rubia_effects >= 1 then
-        data.raw["planet"]["rubia"].player_effects = rubia_effects
-    end
+    data.raw["planet"]["rubia"].player_effects = #rubia_effects > 0 and rubia_effects or nil
 end
