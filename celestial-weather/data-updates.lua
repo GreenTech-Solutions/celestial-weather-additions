@@ -291,7 +291,6 @@ if mods["corrundum"] and settings.startup["enable-corrundum-weather-rain"].value
   data:extend({co_rain})
 
   local co_weather_r = table.deepcopy(cluster_particles)
-  co_weather_r.cluster_count = 4
   co_weather_r.action_delivery.source_effects.smoke_name = "co_rain"
   co_weather_r.action_delivery.source_effects.speed = {-0.02, 0.5}
   co_weather_r.action_delivery.source_effects.speed_multiplier = settings.startup["corrundum-rain-particle-speed"].value
