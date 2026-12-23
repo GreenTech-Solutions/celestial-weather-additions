@@ -37,6 +37,8 @@ local direct_particles = {
 }
 
 ------ fog ------
+-- The game multiplies the fog speed by the cloud offset that wind builds up on a surface, so tick_factor has to stay
+-- small: at 0.0003 the Vulcanus fog went from 2.6 to 25 tiles per second within hours.
 local fog = {
   fog_type = "vulcanus",
   shape_noise_texture =
@@ -128,7 +130,7 @@ if settings.startup["enable-vulcanus-weather-rain"].value then
   local vu_fog = table.deepcopy(fog)
   vu_fog.color1 = {0.882, 0.847, 0.478, 0.6}
   vu_fog.color2 = {0.882, 0.847, 0.478, 0.6}
-  vu_fog.tick_factor = 0.0003
+  vu_fog.tick_factor = 0.00004
 
   data.raw["planet"]["vulcanus"].surface_render_parameters = data.raw["planet"]["vulcanus"]["surface_render_parameters"] or {}
   data.raw["planet"]["vulcanus"].surface_render_parameters["fog"] = vu_fog
@@ -206,7 +208,7 @@ if settings.startup["enable-fulgora-weather"].value then
   local fu_fog = table.deepcopy(fog)
   fu_fog.color1 = {1, 0.667, 0.667, 0.7}
   fu_fog.color2 = {0.741, 0.475, 0.475, 0.7}
-  fu_fog.tick_factor = 0.0003
+  fu_fog.tick_factor = 0.00006
   fu_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 -- implement --
   data.raw["planet"]["fulgora"].ticks_between_player_effects = 1
@@ -234,7 +236,7 @@ if mods["Moshine"] and settings.startup["enable-moshine-weather-sand"].value the
   local mo_fog = table.deepcopy(fog)
   mo_fog.color1 = {1, 0.749, 0.2, 1.0}
   mo_fog.color2 = {1, 0.8, 0.2, 1.0}
-  mo_fog.tick_factor = 0.0003
+  mo_fog.tick_factor = 0.00005
   mo_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 
   data.raw["planet"]["moshine"].surface_render_parameters = data.raw["planet"]["moshine"]["surface_render_parameters"] or {}
@@ -282,7 +284,7 @@ if mods["corrundum"] and settings.startup["enable-corrundum-weather-sand"].value
   local co_fog = table.deepcopy(fog)
   co_fog.color1 = {0.588, 0.45, 0.341, 1.0}
   co_fog.color2 = {0.678, 0.549, 0.45, 1.0}
-  co_fog.tick_factor = 0.0004
+  co_fog.tick_factor = 0.00006
   co_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 
   data.raw["planet"]["corrundum"].surface_render_parameters = data.raw["planet"]["corrundum"]["surface_render_parameters"] or {}
@@ -343,7 +345,7 @@ if settings.startup["enable-aquilo-weather"].value then
   local aq_fog = table.deepcopy(fog)
   aq_fog.color1 = {1, 1, 1, 1}
   aq_fog.color2 = {1, 1, 1, 1}
-  aq_fog.tick_factor = 0.0002
+  aq_fog.tick_factor = 0.00003
 -- implement --
   data.raw["planet"]["aquilo"].ticks_between_player_effects = 1
   data.raw["planet"]["aquilo"].player_effects =  {(aq_weather)}
@@ -368,7 +370,7 @@ if mods["secretas"] and settings.startup["enable-frozeta-weather"].value then
   local fr_fog = table.deepcopy(fog)
   fr_fog.color1 = {1, 1, 1, 1}
   fr_fog.color2 = {1, 1, 1, 1}
-  fr_fog.tick_factor = 0.0006
+  fr_fog.tick_factor = 0.0001
 -- implement --
   data.raw["planet"]["frozeta"].ticks_between_player_effects = 1
   data.raw["planet"]["frozeta"].player_effects =  {(fr_weather)}
@@ -393,7 +395,7 @@ if mods["Paracelsin"] and settings.startup["enable-paracelsin-weather"].value th
   local pa_fog = table.deepcopy(fog)
   pa_fog.color1 = {1, 1, 1, 1}
   pa_fog.color2 = {1, 1, 1, 1}
-  pa_fog.tick_factor = 0.0002
+  pa_fog.tick_factor = 0.00003
 -- implement --
   data.raw["planet"]["paracelsin"].ticks_between_player_effects = 1
   data.raw["planet"]["paracelsin"].player_effects =  {(pa_weather)}
@@ -418,7 +420,7 @@ if mods["dea-dia-system"] and settings.startup["enable-lemures-weather"].value t
   local le_fog = table.deepcopy(fog)
   le_fog.color1 = {1, 1, 1, 1}
   le_fog.color2 = {1, 1, 1, 1}
-  le_fog.tick_factor = 0.0004
+  le_fog.tick_factor = 0.00006
 -- implement --
   data.raw["planet"]["lemures"].ticks_between_player_effects = 1
   data.raw["planet"]["lemures"].player_effects =  {(le_weather)}
@@ -443,7 +445,7 @@ if mods["metal-and-stars"] and settings.startup["enable-nix-weather"].value then
   local ni_fog = table.deepcopy(fog)
   ni_fog.color1 = {1, 1, 1, 1}
   ni_fog.color2 = {1, 1, 1, 1}
-  ni_fog.tick_factor = 0.0003
+  ni_fog.tick_factor = 0.00005
 -- implement --
   data.raw["planet"]["nix"].ticks_between_player_effects = 1.0
   data.raw["planet"]["nix"].player_effects =  {(ni_weather)}
@@ -477,7 +479,7 @@ if mods["lignumis"] and settings.startup["enable-lignumis-weather"].value then
   local li_fog = table.deepcopy(fog)
   li_fog.color1 = {0.549, 0.737, 0.91, 1.0}
   li_fog.color2 = {0.431, 0.592, 0.741, 1.0}
-  li_fog.tick_factor = 0.0002
+  li_fog.tick_factor = 0.00003
 
   add_semi_persistent(data.raw["planet"]["lignumis"], {
     sound = {
