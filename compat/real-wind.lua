@@ -26,14 +26,22 @@ local function any(names)
     return false
 end
 
--- a planet with the "Enable <planet> changes" switch and its separate effects
-local function additions(planet, effects)
+-- a planet with the "Enable <planet> changes" switch and its separate effects; an effect whose amount setting is 0 counts as off
+---@param planet string
+---@param effects table
+---@param amounts table?
+local function additions(planet, effects, amounts)
     if not on("shibadisaster-cwa-enable-" .. planet .. "-changes") then return false end
-    local names = {}
+    local any_enabled = false
     for _, effect in pairs(effects) do
-        table.insert(names, "shibadisaster-cwa-" .. planet .. "-" .. effect)
+        local name = "shibadisaster-cwa-" .. planet .. "-" .. effect
+        if on(name) then
+            local amount_name = amounts and amounts[effect]
+            local amount = amount_name and settings.startup[amount_name]
+            if not amount or amount.value > 0 then any_enabled = true end
+        end
     end
-    return any(names)
+    return any_enabled
 end
 
 local no_trees = { enable_leaves = false, enable_tree_sway = false }
@@ -49,13 +57,17 @@ local planets = {
     { surface = "vulcanus", base = 1.2, gust = 1.3,
         weather = any({ "enable-vulcanus-weather-ash", "enable-vulcanus-weather-rain", "enable-vulcanus-weather-fire" }) },
     { mod = "Igrys", surface = "igrys", base = 1.2, gust = 1.4,
-        weather = additions("igrys", { "enable-fog", "enable-clouds", "enable-sparkles", "enable-dust" }) },
+        weather = additions("igrys", { "enable-fog", "enable-clouds", "enable-sparkles", "enable-dust" },
+            { ["enable-sparkles"] = "cwn-igrys-sparkles-amount" }) },
     { mod = "panglia_planet", surface = "panglia", base = 1.2, gust = 1.4,
-        weather = additions("panglia", { "enable-clouds", "enable-sparks", "enable-dust", "enable-antilinear-fog" }) },
+        weather = additions("panglia", { "enable-clouds", "enable-sparks", "enable-dust", "enable-antilinear-fog" },
+            { ["enable-sparks"] = "cwn-panglia-sparks-amount" }) },
     { mod = "alchemy-khemia", surface = "alchemy-planet", base = 1.0, gust = 1.2,
-        weather = additions("khemia", { "enable-clouds", "enable-sparkles", "enable-fog", "enable-dust" }) },
+        weather = additions("khemia", { "enable-clouds", "enable-sparkles", "enable-fog", "enable-dust" },
+            { ["enable-sparkles"] = "cwn-khemia-sparkles-amount" }) },
     { mod = "cubium", surface = "cubium", base = 1.0, gust = 1.2,
-        weather = additions("cubium", { "enable-clouds", "enable-sparks" }) },
+        weather = additions("cubium", { "enable-clouds", "enable-sparks" },
+            { ["enable-sparks"] = "cwn-cubium-sparks-amount" }) },
     -- snow: a blizzard on Frozeta, calm snowfall elsewhere
     { mod = "secretas", surface = "frozeta", base = 2.0, gust = 2.0, weather = on("enable-frozeta-weather") },
     { surface = "aquilo", base = 1.2, gust = 1.3, weather = on("enable-aquilo-weather") },
@@ -67,7 +79,8 @@ local planets = {
     { mod = "lignumis", surface = "lignumis", base = 1.0, gust = 1.2, trees = true, weather = on("enable-lignumis-weather") },
     { mod = "pelagos", surface = "pelagos", base = 1.1, gust = 1.4, weather = additions("pelagos", { "enable-clouds" }) },
     { mod = "Muria", surface = "muria", base = 1.0, gust = 1.2,
-        weather = additions("muria", { "enable-original-rain", "enable-clouds", "enable-fog", "enable-spores", "enable-dust" }) },
+        weather = additions("muria", { "enable-original-rain", "enable-clouds", "enable-fog", "enable-spores", "enable-dust" },
+            { ["enable-spores"] = "cwn-muria-spores-amount" }) },
     { mod = "skewer_planet_vesta", surface = "vesta", base = 1.0, gust = 1.2,
         weather = additions("vesta", { "enable-fog", "enable-clouds", "enable-thick-clouds" }) },
     { mod = "carna", surface = "carna", base = 1.0, gust = 1.0, weather = additions("carna", { "enable-plasma-fog", "enable-sparks" }) },

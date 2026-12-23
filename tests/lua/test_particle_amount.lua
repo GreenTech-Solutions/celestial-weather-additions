@@ -47,6 +47,13 @@ do
 end
 
 do
+    local effect = { probability = 1 }
+    particle_amount.scale(effect, 1e-10)
+    check(effect.repeat_count == 1 and effect.probability == 1e-10,
+        "a tiny positive multiplier did not retain a single repeat")
+end
+
+do
     local visited = {}
     local visit = function(effect) visited[#visited + 1] = effect end
     particle_amount.each_smoke({}, visit)
@@ -58,6 +65,7 @@ do
         "invalid delivery", function() end
     } }, visit)
     particle_amount.each_smoke({ action_delivery = { source_effects = "ignored" } }, visit)
+    particle_amount.each_smoke({ action_delivery = { source_effects = { type = "create-entity", entity_name = "ignored" } } }, visit)
     check(#visited == 2 and visited[1].smoke_name == "one" and visited[2].smoke_name == "two",
         "each_smoke visited an invalid effect or skipped a smoke")
 end
@@ -88,6 +96,32 @@ end
 
 do
     local effects = {}
+    local smoke_a = { type = "create-trivial-smoke", smoke_name = "other", probability = 0.4, repeat_count = 3 }
+    local smoke_b = { type = "create-trivial-smoke", smoke_name = "own-2" }
+    local trigger = { action_delivery = { source_effects = { smoke_a, smoke_b } } }
+    data.raw["trivial-smoke"]["own-2"] = data.raw["trivial-smoke"].other
+    particle_amount.add(effects, trigger, 1)
+    check(#effects == 1 and effects[1] == trigger and data.raw["trivial-smoke"].other ~= nil
+        and data.raw["trivial-smoke"]["own-2"] ~= nil,
+        "add at one did not insert the original trigger and preserve its smoke")
+    check(smoke_a.probability == 0.4 and smoke_a.repeat_count == 3,
+        "add at one changed the first smoke probability or repeat count")
+    check(smoke_b.probability == nil and smoke_b.repeat_count == nil,
+        "add at one set probability or repeat count on the second smoke")
+end
+
+do
+    local effects = {}
+    local smoke_a = { type = "create-trivial-smoke", smoke_name = "own" }
+    local smoke_b = { type = "create-trivial-smoke", smoke_name = "own-2" }
+    local trigger = { action_delivery = { source_effects = { smoke_a, smoke_b } } }
+    particle_amount.add(effects, trigger, 0)
+    check(#effects == 0 and data.raw["trivial-smoke"].own == nil and data.raw["trivial-smoke"]["own-2"] == nil
+        and data.raw["trivial-smoke"].other ~= nil, "add at zero did not remove both of its smokes only")
+end
+
+do
+    local effects = {}
     local smoke = { type = "create-trivial-smoke", smoke_name = "other" }
     local trigger = { type = "cluster", cluster_count = 8, distance = 8, distance_deviation = 8,
         action_delivery = { source_effects = smoke } }
@@ -108,6 +142,26 @@ do
     local fractional = {}
     particle_amount.add_count(effects, fractional, 2.5)
     check(fractional.cluster_count == 2, "add_count did not floor the count")
+    local fractional_one = { type = "cluster", cluster_count = 3, distance = 8, distance_deviation = 8 }
+    particle_amount.add_count(effects, fractional_one, 1.5)
+    check(#effects == 5 and effects[#effects] == fractional_one and fractional_one.type == "direct"
+        and fractional_one.cluster_count == nil and fractional_one.distance == nil
+        and fractional_one.distance_deviation == nil, "add_count 1.5 did not insert one direct trigger")
+end
+
+do
+    for _, count in ipairs({ 1, 2, 2.5, 8 }) do
+        local effects = {}
+        local trigger = {}
+        particle_amount.add_count(effects, trigger, count)
+        check(#effects == 1 and effects[#effects] == trigger,
+            "add_count did not insert exactly one trigger for " .. count)
+        if count == 1 then
+            check(trigger.type == "direct", "add_count one did not make a direct trigger")
+        else
+            check(trigger.type == "cluster", "add_count did not make a cluster for " .. count)
+        end
+    end
 end
 
 print("particle amount: ok")

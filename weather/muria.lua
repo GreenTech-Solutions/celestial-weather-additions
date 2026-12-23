@@ -7,7 +7,7 @@ if true then
         local muria_fog = table.deepcopy(common_effects.fog)
         muria_fog.color1 = settings.startup["shibadisaster-cwa-muria-fog-color"].value
         muria_fog.color2 = settings.startup["shibadisaster-cwa-muria-fog-color"].value
-        muria_fog.tick_factor = 0.00003
+        muria_fog.tick_factor = 0.00003 * settings.startup["cwn-muria-fog-speed"].value
         muria_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 
         data.raw["planet"]["muria"].surface_render_parameters["fog"] = muria_fog
@@ -144,8 +144,8 @@ if true then
         table.insert(muria_effects, muria_weather_dust)
     end
 
-    if #muria_effects >= 1 then
+    if #muria_effects > 0 then
         data.raw["planet"]["muria"].ticks_between_player_effects = 1
-        data.raw["planet"]["muria"].player_effects = muria_effects
     end
+    data.raw["planet"]["muria"].player_effects = #muria_effects > 0 and muria_effects or nil
 end

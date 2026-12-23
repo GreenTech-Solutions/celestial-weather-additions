@@ -217,6 +217,18 @@ if mods["Muria"] then
 
     data:extend({
         {
+            type = "double-setting",
+            name = "cwn-muria-fog-speed",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 10,
+            order = "c5a"
+        }
+    })
+
+    data:extend({
+        {
             type = "bool-setting",
             name = "shibadisaster-cwa-muria-enable-spores",
             setting_type = "startup",
