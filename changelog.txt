@@ -1,4 +1,17 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.13.0
+Date: 2026-12-23
+  Features:
+    - Slowed down the fog on Vulcanus, Fulgora, Aquilo, Moshine, Corrundum, Frozeta, Paracelsin, Lemures, Nix and Lignumis
+    - Added a fog speed setting for each of these planets and Rabbasca
+    - Added particle amount settings for Vulcanus, Lignumis and the rain on Corrundum
+    - Added particle amount settings for Rubia, Panglia and the Maraxsis trench
+    - Added amount and size settings for the sparks on Igrys, Khemia, Rabbasca and Cubium and the spores on Muria
+    - Added color settings for the sand on Corrundum and the water ripples on Pelagos
+    - Made the dust on Muluna brighter
+  Bugfixes:
+    - Fixed the game not loading with a particle amount of 1
+---------------------------------------------------------------------------------------------------
 Version: 1.12.5
 Date: 2026-12-22
   Bugfixes:
