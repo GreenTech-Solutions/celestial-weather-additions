@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 
 ------ PELAGOS ------
@@ -70,11 +71,11 @@ if true then
     
     if settings.startup["shibadisaster-cwa-pelagos-enable-water-ripples"].value then
         local pelagos_fog = table.deepcopy(common_effects.fog)
-        pelagos_fog.color1 = settings.startup["cwn-pelagos-water-ripples-color"].value
-        pelagos_fog.color2 = settings.startup["cwn-pelagos-water-ripples-color"].value
-        pelagos_fog.tick_factor = 0.000005
+        pelagos_fog.color1 = presets.value("cwn-pelagos-water-ripples-color")
+        pelagos_fog.color2 = presets.value("cwn-pelagos-water-ripples-color")
+        pelagos_fog.tick_factor = 0.000005 * presets.value("cwn-pelagos-water-ripples-speed")
         pelagos_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/vfx/caustics-fog.png"
-        if settings.startup["shibadisaster-cwa-pelagos-larger-water-ripples"].value then
+        if presets.value("shibadisaster-cwa-pelagos-larger-water-ripples") then
             pelagos_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/vfx/tess-fog.png"
         end
         pelagos_fog.fog_type = "gleba"

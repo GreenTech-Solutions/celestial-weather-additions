@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local particle_amount = require("common.particle-amount")
 
 ------ cluster particles ------
@@ -92,9 +93,9 @@ if settings.startup["enable-vulcanus-weather-ash"].value then
   local vu_weather_a = table.deepcopy(direct_particles)
   vu_weather_a.action_delivery.source_effects.smoke_name = "vu_ash"
   vu_weather_a.action_delivery.source_effects.speed = {-0.16, 0.4}
-  vu_weather_a.action_delivery.source_effects.speed_multiplier = settings.startup["vulcanus-ash-particle-speed"].value
+  vu_weather_a.action_delivery.source_effects.speed_multiplier = presets.value("vulcanus-ash-particle-speed")
 
-  particle_amount.add_count(vu_effects, vu_weather_a, settings.startup["vulcanus-ash-particle-amount"].value)
+  particle_amount.add_count(vu_effects, vu_weather_a, presets.value("vulcanus-ash-particle-amount"))
 end
 -- rain --
 if settings.startup["enable-vulcanus-weather-rain"].value then
@@ -113,12 +114,12 @@ if settings.startup["enable-vulcanus-weather-rain"].value then
   local vu_weather_r = table.deepcopy(direct_particles)
   vu_weather_r.action_delivery.source_effects.smoke_name = "vu_rain"
   vu_weather_r.action_delivery.source_effects.speed = {-0.06, 0.5}
-  vu_weather_r.action_delivery.source_effects.speed_multiplier = settings.startup["vulcanus-rain-particle-speed"].value
+  vu_weather_r.action_delivery.source_effects.speed_multiplier = presets.value("vulcanus-rain-particle-speed")
 
   local vu_fog = table.deepcopy(fog)
   vu_fog.color1 = {0.882, 0.847, 0.478, 0.6}
   vu_fog.color2 = {0.882, 0.847, 0.478, 0.6}
-  vu_fog.tick_factor = 0.00004 * settings.startup["vulcanus-fog-speed"].value
+  vu_fog.tick_factor = 0.00004 * presets.value("vulcanus-fog-speed")
 
   data.raw["planet"]["vulcanus"].surface_render_parameters = data.raw["planet"]["vulcanus"]["surface_render_parameters"] or {}
   data.raw["planet"]["vulcanus"].surface_render_parameters["fog"] = vu_fog
@@ -129,7 +130,7 @@ if settings.startup["enable-vulcanus-weather-rain"].value then
     }
   })
 
-  particle_amount.add_count(vu_effects, vu_weather_r, settings.startup["vulcanus-rain-particle-amount"].value)
+  particle_amount.add_count(vu_effects, vu_weather_r, presets.value("vulcanus-rain-particle-amount"))
 end
 -- fire particles--
 if settings.startup["enable-vulcanus-weather-fire"].value then
@@ -142,9 +143,9 @@ if settings.startup["enable-vulcanus-weather-fire"].value then
   local vu_weather_f = table.deepcopy(direct_particles)
   vu_weather_f.action_delivery.source_effects.smoke_name = "vu_fire"
   vu_weather_f.action_delivery.source_effects.speed = {-0.16, -0.4}
-  vu_weather_f.action_delivery.source_effects.speed_multiplier = settings.startup["vulcanus-fire-particle-speed"].value
+  vu_weather_f.action_delivery.source_effects.speed_multiplier = presets.value("vulcanus-fire-particle-speed")
 
-  particle_amount.add_count(vu_effects, vu_weather_f, settings.startup["vulcanus-fire-particle-amount"].value)
+  particle_amount.add_count(vu_effects, vu_weather_f, presets.value("vulcanus-fire-particle-amount"))
 end
 -- implement --
 if #vu_effects > 0 then
@@ -167,11 +168,11 @@ if mods ["planet-muluna"] and settings.startup["enable-muluna-weather"].value th
   local mu_weather = table.deepcopy(direct_particles)
   mu_weather.action_delivery.source_effects.smoke_name= "mu_dust"
   mu_weather.action_delivery.source_effects.speed = {-0.28, 0.36}
-  mu_weather.action_delivery.source_effects.speed_multiplier = settings.startup["muluna-particle-speed"].value
+  mu_weather.action_delivery.source_effects.speed_multiplier = presets.value("muluna-particle-speed")
 -- implement --
   data.raw["planet"]["muluna"].ticks_between_player_effects = 1
   local muluna_effects = {}
-  particle_amount.add_count(muluna_effects, mu_weather, settings.startup["muluna-particle-amount"].value)
+  particle_amount.add_count(muluna_effects, mu_weather, presets.value("muluna-particle-amount"))
   data.raw["planet"]["muluna"].player_effects = #muluna_effects > 0 and muluna_effects or nil
 end
 
@@ -187,17 +188,17 @@ if settings.startup["enable-fulgora-weather"].value then
   local fu_weather = table.deepcopy(cluster_particles)
   fu_weather.action_delivery.source_effects.smoke_name= "fu_sand"
   fu_weather.action_delivery.source_effects.speed = {-0.28, 0}
-  fu_weather.action_delivery.source_effects.speed_multiplier = settings.startup["fulgora-particle-speed"].value
+  fu_weather.action_delivery.source_effects.speed_multiplier = presets.value("fulgora-particle-speed")
 
   local fu_fog = table.deepcopy(fog)
   fu_fog.color1 = {1, 0.667, 0.667, 0.7}
   fu_fog.color2 = {0.741, 0.475, 0.475, 0.7}
-  fu_fog.tick_factor = 0.00006 * settings.startup["fulgora-fog-speed"].value
+  fu_fog.tick_factor = 0.00006 * presets.value("fulgora-fog-speed")
   fu_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 -- implement --
   data.raw["planet"]["fulgora"].ticks_between_player_effects = 1
   local fulgora_effects = {}
-  particle_amount.add_count(fulgora_effects, fu_weather, settings.startup["fulgora-particle-amount"].value)
+  particle_amount.add_count(fulgora_effects, fu_weather, presets.value("fulgora-particle-amount"))
   data.raw["planet"]["fulgora"].player_effects = #fulgora_effects > 0 and fulgora_effects or nil
   data.raw["planet"]["fulgora"].surface_render_parameters = data.raw["planet"]["fulgora"]["surface_render_parameters"] or {}
   data.raw["planet"]["fulgora"].surface_render_parameters["fog"] = fu_fog
@@ -257,25 +258,25 @@ local co_effects = {}
 if mods["corrundum"] and settings.startup["enable-corrundum-weather-sand"].value then
   local co_sand = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
   co_sand.name = "co_sand"
-  co_sand.color = settings.startup["corrundum-sand-color"].value
+  co_sand.color = presets.value("corrundum-sand-color")
   co_sand.animation.filename = "__celestial-weather-additions-updated__/graphics/entity/sand-particles.png"
   data.extend{(co_sand)}
 
   local co_weather_s = table.deepcopy(cluster_particles)
   co_weather_s.action_delivery.source_effects.smoke_name= "co_sand"
   co_weather_s.action_delivery.source_effects.speed = {-0.32, 0}
-  co_weather_s.action_delivery.source_effects.speed_multiplier = settings.startup["corrundum-sand-particle-speed"].value
+  co_weather_s.action_delivery.source_effects.speed_multiplier = presets.value("corrundum-sand-particle-speed")
 
   local co_fog = table.deepcopy(fog)
   co_fog.color1 = {0.588, 0.45, 0.341, 1.0}
   co_fog.color2 = {0.678, 0.549, 0.45, 1.0}
-  co_fog.tick_factor = 0.00006 * settings.startup["corrundum-fog-speed"].value
+  co_fog.tick_factor = 0.00006 * presets.value("corrundum-fog-speed")
   co_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 
   data.raw["planet"]["corrundum"].surface_render_parameters = data.raw["planet"]["corrundum"]["surface_render_parameters"] or {}
   data.raw["planet"]["corrundum"].surface_render_parameters["fog"] = co_fog
 
-  particle_amount.add_count(co_effects, co_weather_s, settings.startup["corrundum-sand-particle-amount"].value)
+  particle_amount.add_count(co_effects, co_weather_s, presets.value("corrundum-sand-particle-amount"))
 end
 -- rain --
 if mods["corrundum"] and settings.startup["enable-corrundum-weather-rain"].value then
@@ -293,7 +294,7 @@ if mods["corrundum"] and settings.startup["enable-corrundum-weather-rain"].value
   local co_weather_r = table.deepcopy(cluster_particles)
   co_weather_r.action_delivery.source_effects.smoke_name = "co_rain"
   co_weather_r.action_delivery.source_effects.speed = {-0.02, 0.5}
-  co_weather_r.action_delivery.source_effects.speed_multiplier = settings.startup["corrundum-rain-particle-speed"].value
+  co_weather_r.action_delivery.source_effects.speed_multiplier = presets.value("corrundum-rain-particle-speed")
 
   add_semi_persistent(data.raw["planet"]["corrundum"], {
     sound = {
@@ -301,7 +302,7 @@ if mods["corrundum"] and settings.startup["enable-corrundum-weather-rain"].value
     }
   })
 
-  particle_amount.add_count(co_effects, co_weather_r, settings.startup["corrundum-rain-particle-amount"].value)
+  particle_amount.add_count(co_effects, co_weather_r, presets.value("corrundum-rain-particle-amount"))
 end
 -- implement
 if #co_effects > 0 then
@@ -375,16 +376,16 @@ if mods["Paracelsin"] and settings.startup["enable-paracelsin-weather"].value th
   local pa_weather = table.deepcopy(cluster_particles)
   pa_weather.action_delivery.source_effects.smoke_name= "pa_snow"
   pa_weather.action_delivery.source_effects.speed = {-0.1, 0.3}
-  pa_weather.action_delivery.source_effects.speed_multiplier = settings.startup["paracelsin-particle-speed"].value
+  pa_weather.action_delivery.source_effects.speed_multiplier = presets.value("paracelsin-particle-speed")
 
   local pa_fog = table.deepcopy(fog)
   pa_fog.color1 = {1, 1, 1, 1}
   pa_fog.color2 = {1, 1, 1, 1}
-  pa_fog.tick_factor = 0.00003 * settings.startup["paracelsin-fog-speed"].value
+  pa_fog.tick_factor = 0.00003 * presets.value("paracelsin-fog-speed")
 -- implement --
   data.raw["planet"]["paracelsin"].ticks_between_player_effects = 1
   local paracelsin_effects = {}
-  particle_amount.add_count(paracelsin_effects, pa_weather, settings.startup["paracelsin-particle-amount"].value)
+  particle_amount.add_count(paracelsin_effects, pa_weather, presets.value("paracelsin-particle-amount"))
   data.raw["planet"]["paracelsin"].player_effects = #paracelsin_effects > 0 and paracelsin_effects or nil
   data.raw["planet"]["paracelsin"].surface_render_parameters = data.raw["planet"]["paracelsin"]["surface_render_parameters"] or {}
   data.raw["planet"]["paracelsin"].surface_render_parameters["fog"] = pa_fog
@@ -462,12 +463,12 @@ if mods["lignumis"] and settings.startup["enable-lignumis-weather"].value then
   local li_weather = table.deepcopy(cluster_particles)
   li_weather.action_delivery.source_effects.smoke_name = "li_rain"
   li_weather.action_delivery.source_effects.speed = {-0.02, 0.5}
-  li_weather.action_delivery.source_effects.speed_multiplier = settings.startup["lignumis-particle-speed"].value
+  li_weather.action_delivery.source_effects.speed_multiplier = presets.value("lignumis-particle-speed")
 
   local li_fog = table.deepcopy(fog)
   li_fog.color1 = {0.549, 0.737, 0.91, 1.0}
   li_fog.color2 = {0.431, 0.592, 0.741, 1.0}
-  li_fog.tick_factor = 0.00003 * settings.startup["lignumis-fog-speed"].value
+  li_fog.tick_factor = 0.00003 * presets.value("lignumis-fog-speed")
 
   add_semi_persistent(data.raw["planet"]["lignumis"], {
     sound = {
@@ -477,7 +478,7 @@ if mods["lignumis"] and settings.startup["enable-lignumis-weather"].value then
 -- implement --
   data.raw["planet"]["lignumis"].ticks_between_player_effects = 1.0
   local lignumis_effects = {}
-  particle_amount.add_count(lignumis_effects, li_weather, settings.startup["lignumis-particle-amount"].value)
+  particle_amount.add_count(lignumis_effects, li_weather, presets.value("lignumis-particle-amount"))
   data.raw["planet"]["lignumis"].player_effects = #lignumis_effects > 0 and lignumis_effects or nil
   data.raw["planet"]["lignumis"].surface_render_parameters = data.raw["planet"]["lignumis"]["surface_render_parameters"] or {}
   data.raw["planet"]["lignumis"].surface_render_parameters["fog"] = li_fog

@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 local particle_amount = require("common.particle-amount")
 
@@ -11,7 +12,7 @@ if true then
         rabbasca_fog.color2 = {64.0/255.0 * 1.0, 31.0/255.0 * 1.0, 126.0/255.0 * 1.0, 1.0 * 1.0}
         -- rabbasca_fog.color1 = {255.0/255.0 * 0.5, 255.0/255.0 * 0.5, 255.0/255.0 * 0.5, 1.0 * 0.5}
         -- rabbasca_fog.color2 = {255.0/255.0 * 0.5, 255.0/255.0 * 0.5, 255.0/255.0 * 0.5, 1.0 * 0.5}
-        rabbasca_fog.tick_factor = 0.00003 * settings.startup["cwn-rabbasca-fog-speed"].value
+        rabbasca_fog.tick_factor = 0.00003 * presets.value("cwn-rabbasca-fog-speed")
         rabbasca_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 
         data.raw["planet"]["rabbasca"].surface_render_parameters["fog"] = rabbasca_fog
@@ -71,9 +72,9 @@ if true then
     if settings.startup["shibadisaster-cwa-rabbasca-enable-sparks"].value then
         local rabbasca_sparks = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         rabbasca_sparks.name = "rabbasca_sparks"
-        rabbasca_sparks.color = settings.startup["shibadisaster-cwa-rabbasca-sparks-color"].value
-        rabbasca_sparks.start_scale = 0.15 * settings.startup["cwn-rabbasca-sparks-size"].value
-        rabbasca_sparks.end_scale = 0.15 * settings.startup["cwn-rabbasca-sparks-size"].value
+        rabbasca_sparks.color = presets.value("shibadisaster-cwa-rabbasca-sparks-color")
+        rabbasca_sparks.start_scale = 0.15 * presets.value("cwn-rabbasca-sparks-size")
+        rabbasca_sparks.end_scale = 0.15 * presets.value("cwn-rabbasca-sparks-size")
         rabbasca_sparks.duration = 60
         rabbasca_sparks.fade_in_duration = 30
         rabbasca_sparks.fade_away_duration = 30
@@ -93,16 +94,16 @@ if true then
         rabbasca_weather_sparks.action_delivery.source_effects.repeat_count = 1
         rabbasca_weather_sparks.action_delivery.source_effects.probability = 0.15
 
-        particle_amount.add(rabbasca_effects, rabbasca_weather_sparks, settings.startup["cwn-rabbasca-sparks-amount"].value)
+        particle_amount.add(rabbasca_effects, rabbasca_weather_sparks, presets.value("cwn-rabbasca-sparks-amount"))
     end
 
 
     if settings.startup["shibadisaster-cwa-rabbasca-enable-sparks"].value then
         local rabbasca_sparks_small = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         rabbasca_sparks_small.name = "rabbasca_sparks_small"
-        rabbasca_sparks_small.color = settings.startup["shibadisaster-cwa-rabbasca-sparks-color"].value
-        rabbasca_sparks_small.start_scale = 0.1 * settings.startup["cwn-rabbasca-sparks-size"].value
-        rabbasca_sparks_small.end_scale = 0.1 * settings.startup["cwn-rabbasca-sparks-size"].value
+        rabbasca_sparks_small.color = presets.value("shibadisaster-cwa-rabbasca-sparks-color")
+        rabbasca_sparks_small.start_scale = 0.1 * presets.value("cwn-rabbasca-sparks-size")
+        rabbasca_sparks_small.end_scale = 0.1 * presets.value("cwn-rabbasca-sparks-size")
         rabbasca_sparks_small.duration = 60
         rabbasca_sparks_small.fade_in_duration = 30
         rabbasca_sparks_small.fade_away_duration = 30
@@ -122,16 +123,16 @@ if true then
         rabbasca_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         rabbasca_weather_sparks_small.action_delivery.source_effects.probability = 0.3
 
-        particle_amount.add(rabbasca_effects, rabbasca_weather_sparks_small, settings.startup["cwn-rabbasca-sparks-amount"].value)
+        particle_amount.add(rabbasca_effects, rabbasca_weather_sparks_small, presets.value("cwn-rabbasca-sparks-amount"))
     end
 
 
     if settings.startup["shibadisaster-cwa-rabbasca-enable-sparks"].value then
         local rabbasca_sparks_large = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         rabbasca_sparks_large.name = "rabbasca_sparks_large"
-        rabbasca_sparks_large.color = settings.startup["shibadisaster-cwa-rabbasca-sparks-color"].value
-        rabbasca_sparks_large.start_scale = 0.2 * settings.startup["cwn-rabbasca-sparks-size"].value
-        rabbasca_sparks_large.end_scale = 0.2 * settings.startup["cwn-rabbasca-sparks-size"].value
+        rabbasca_sparks_large.color = presets.value("shibadisaster-cwa-rabbasca-sparks-color")
+        rabbasca_sparks_large.start_scale = 0.2 * presets.value("cwn-rabbasca-sparks-size")
+        rabbasca_sparks_large.end_scale = 0.2 * presets.value("cwn-rabbasca-sparks-size")
         rabbasca_sparks_large.duration = 30
         rabbasca_sparks_large.fade_in_duration = 15
         rabbasca_sparks_large.fade_away_duration = 15
@@ -151,7 +152,7 @@ if true then
         rabbasca_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         rabbasca_weather_sparks_large.action_delivery.source_effects.probability = 0.15
 
-        particle_amount.add(rabbasca_effects, rabbasca_weather_sparks_large, settings.startup["cwn-rabbasca-sparks-amount"].value)
+        particle_amount.add(rabbasca_effects, rabbasca_weather_sparks_large, presets.value("cwn-rabbasca-sparks-amount"))
     end
 
 

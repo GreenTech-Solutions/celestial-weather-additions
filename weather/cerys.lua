@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 
 local cerys = data.raw.planet["cerys"]
@@ -44,7 +45,7 @@ local function add_particle_effect(effect)
             fade_away_duration = effect.fade_away_duration,
             start_scale = effect.start_scale,
             end_scale = effect.end_scale,
-            color = premultiply_alpha(settings.startup[effect.color_setting].value),
+            color = premultiply_alpha(presets.value(effect.color_setting)),
             movement_slow_down_factor = 1,
             affected_by_wind = false,
             cyclic = true,

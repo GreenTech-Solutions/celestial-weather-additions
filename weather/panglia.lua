@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 local particle_amount = require("common.particle-amount")
 
@@ -9,8 +10,8 @@ if true then
         local panglia_sparks = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         panglia_sparks.name = "panglia_sparks"
         panglia_sparks.color = {126.0/255.0, 255.0/255.0, 236.0/255.0}
-        panglia_sparks.start_scale = 0.5
-        panglia_sparks.end_scale = 1.0
+        panglia_sparks.start_scale = 0.5 * presets.value("cwn-panglia-sparks-size")
+        panglia_sparks.end_scale = 1.0 * presets.value("cwn-panglia-sparks-size")
         panglia_sparks.duration = 180
         panglia_sparks.fade_in_duration = 60
         panglia_sparks.fade_away_duration = 60
@@ -29,7 +30,7 @@ if true then
         panglia_weather_sparks.action_delivery.source_effects.repeat_count = 1
         panglia_weather_sparks.action_delivery.source_effects.probability = 0.4
 
-        particle_amount.add(panglia_effects, panglia_weather_sparks, settings.startup["cwn-panglia-sparks-amount"].value)
+        particle_amount.add(panglia_effects, panglia_weather_sparks, presets.value("cwn-panglia-sparks-amount"))
     end
 
 
@@ -37,8 +38,8 @@ if true then
         local panglia_sparks_small = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         panglia_sparks_small.name = "panglia_sparks_small"
         panglia_sparks_small.color = {126.0/255.0, 255.0/255.0, 166.0/255.0}
-        panglia_sparks_small.start_scale = 0.25
-        panglia_sparks_small.end_scale = 0.5
+        panglia_sparks_small.start_scale = 0.25 * presets.value("cwn-panglia-sparks-size")
+        panglia_sparks_small.end_scale = 0.5 * presets.value("cwn-panglia-sparks-size")
         panglia_sparks_small.duration = 180
         panglia_sparks_small.fade_in_duration = 60
         panglia_sparks_small.fade_away_duration = 60
@@ -57,7 +58,7 @@ if true then
         panglia_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         panglia_weather_sparks_small.action_delivery.source_effects.probability = 0.8
 
-        particle_amount.add(panglia_effects, panglia_weather_sparks_small, settings.startup["cwn-panglia-sparks-amount"].value)
+        particle_amount.add(panglia_effects, panglia_weather_sparks_small, presets.value("cwn-panglia-sparks-amount"))
     end
 
 
@@ -65,8 +66,8 @@ if true then
         local panglia_sparks_large = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         panglia_sparks_large.name = "panglia_sparks_large"
         panglia_sparks_large.color = {126.0/255.0, 182.0/255.0, 255.0/255.0}
-        panglia_sparks_large.start_scale = 1.0
-        panglia_sparks_large.end_scale = 2.0
+        panglia_sparks_large.start_scale = 1.0 * presets.value("cwn-panglia-sparks-size")
+        panglia_sparks_large.end_scale = 2.0 * presets.value("cwn-panglia-sparks-size")
         panglia_sparks_large.duration = 180
         panglia_sparks_large.fade_in_duration = 60
         panglia_sparks_large.fade_away_duration = 60
@@ -85,7 +86,7 @@ if true then
         panglia_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         panglia_weather_sparks_large.action_delivery.source_effects.probability = 0.4
 
-        particle_amount.add(panglia_effects, panglia_weather_sparks_large, settings.startup["cwn-panglia-sparks-amount"].value)
+        particle_amount.add(panglia_effects, panglia_weather_sparks_large, presets.value("cwn-panglia-sparks-amount"))
     end
 
 
@@ -158,11 +159,11 @@ if true then
 
     if settings.startup["shibadisaster-cwa-panglia-enable-antilinear-fog"].value then
         local panglia_fog = table.deepcopy(common_effects.fog)
-        panglia_fog.color1 = settings.startup["shibadisaster-cwa-panglia-antilinear-fog-color"].value
-        panglia_fog.color2 = settings.startup["shibadisaster-cwa-panglia-antilinear-fog-color"].value
+        panglia_fog.color1 = presets.value("shibadisaster-cwa-panglia-antilinear-fog-color")
+        panglia_fog.color2 = presets.value("shibadisaster-cwa-panglia-antilinear-fog-color")
         -- panglia_fog.color1 = {255.0/255.0, 0.0/255.0, 0.0/255.0}
         -- panglia_fog.color2 = {255.0/255.0, 0.0/255.0, 0.0/255.0}
-        panglia_fog.tick_factor = 0.00070 * settings.startup["shibadisaster-cwa-panglia-antilinear-fog-speed-multiplier"].value
+        panglia_fog.tick_factor = 0.00070 * presets.value("shibadisaster-cwa-panglia-antilinear-fog-speed-multiplier")
         -- panglia_fog.shape_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/vfx/solid.png"
         panglia_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/vfx/tess-fog.png"
         panglia_fog.fog_type = "gleba"

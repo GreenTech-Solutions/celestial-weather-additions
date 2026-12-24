@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local particle_amount = require("common.particle-amount")
 
 -- Nauvis: Gleba's rain and lowland fog, off by default. Vanilla assets only.
@@ -50,7 +51,7 @@ if settings.startup["cwn-nauvis-rain"].value then
     elseif effects.type then
         effects = {effects}
     end
-    particle_amount.add_count(effects, rain, settings.startup["cwn-nauvis-rain-amount"].value)
+    particle_amount.add_count(effects, rain, presets.value("cwn-nauvis-rain-amount"))
     nauvis.player_effects = effects
     nauvis.ticks_between_player_effects = nauvis.ticks_between_player_effects or 1
 
