@@ -20,7 +20,7 @@ if mods["rubia"] then
             name = "shibadisaster-cwa-rubia-particle-speed",
             setting_type = "startup",
             default_value = 1.0,
-            minimum_value = 0.1,
+            minimum_value = 0.01,
             maximum_value = 10.0,
             order = "a1"
         }
@@ -55,6 +55,18 @@ if mods["rubia"] then
             minimum_value = 0,
             maximum_value = 20,
             order = "a1a"
+        }
+    })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-rubia-clouds-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "a4"
         }
     })
 end

@@ -5,9 +5,6 @@ M.planets = {
     { key = "nauvis", mod = nil, order = "0a", defaults = {
         ["cwn-nauvis-rain-amount"] = 5,
     }, normal = { ["cwn-nauvis-rain-amount"] = 15 }, vivid = { ["cwn-nauvis-rain-amount"] = 30 } },
-    { key = "fulgora", mod = nil, order = "a", defaults = {
-        ["fulgora-particle-amount"] = 6, ["fulgora-particle-speed"] = 1, ["fulgora-fog-speed"] = 1,
-    }, normal = { ["fulgora-particle-amount"] = 9 }, vivid = { ["fulgora-particle-amount"] = 12 } },
     { key = "vulcanus", mod = nil, order = "j", defaults = {
         ["vulcanus-ash-particle-amount"] = 2, ["vulcanus-ash-particle-speed"] = 0.2,
         ["vulcanus-rain-particle-amount"] = 2, ["vulcanus-rain-particle-speed"] = 2.5,
@@ -42,12 +39,17 @@ M.planets = {
     { key = "paracelsin", mod = "Paracelsin", order = "d0a", defaults = {
         ["paracelsin-particle-amount"] = 40, ["paracelsin-particle-speed"] = 0.7, ["paracelsin-fog-speed"] = 1,
         ["cwn-paracelsin-ash-color"] = { r = 0.188, g = 0.188, b = 0.188, a = 1 },
-    }, normal = { ["paracelsin-particle-amount"] = 80, ["cwn-paracelsin-ash-color"] = { r = 0.5, g = 0.5, b = 0.5, a = 1 } },
-    vivid = { ["paracelsin-particle-amount"] = 120, ["cwn-paracelsin-ash-color"] = { r = 0.7, g = 0.7, b = 0.7, a = 1 } } },
+    }, normal = { ["paracelsin-particle-amount"] = 80, ["cwn-paracelsin-ash-color"] = { r = 0.8, g = 0.8, b = 0.8, a = 1 } },
+    vivid = { ["paracelsin-particle-amount"] = 120, ["cwn-paracelsin-ash-color"] = { r = 1, g = 1, b = 1, a = 1 } } },
     { key = "rubia", mod = "rubia", order = "a0a", defaults = {
-        ["cwn-rubia-particle-amount"] = 1, ["shibadisaster-cwa-rubia-particle-speed"] = 1,
-    }, normal = { ["cwn-rubia-particle-amount"] = 4, ["shibadisaster-cwa-rubia-particle-speed"] = 0.7 },
-    vivid = { ["cwn-rubia-particle-amount"] = 20, ["shibadisaster-cwa-rubia-particle-speed"] = 0.4 } },
+        ["cwn-rubia-particle-amount"] = 1, ["cwn-rubia-clouds-amount"] = 1,
+        ["shibadisaster-cwa-rubia-particle-speed"] = 1,
+    }, subtle = { ["cwn-rubia-particle-amount"] = 0.5, ["cwn-rubia-clouds-amount"] = 0.25,
+        ["shibadisaster-cwa-rubia-particle-speed"] = 0.025 },
+    normal = { ["cwn-rubia-particle-amount"] = 1.5, ["cwn-rubia-clouds-amount"] = 0.25,
+        ["shibadisaster-cwa-rubia-particle-speed"] = 0.025 },
+    vivid = { ["cwn-rubia-particle-amount"] = 4, ["cwn-rubia-clouds-amount"] = 0.25,
+        ["shibadisaster-cwa-rubia-particle-speed"] = 0.025 } },
     { key = "muria", mod = "Muria", order = "c0a", defaults = {
         ["cwn-muria-spores-amount"] = 1, ["cwn-muria-spores-size"] = 1,
         ["shibadisaster-cwa-muria-spore-color"] = { r = 0.83, g = 0.35, b = 0.52 },
@@ -118,7 +120,7 @@ M.planets = {
         ["cwn-cerys-plasma-arcs-color"] = { r = 0.55, g = 0.75, b = 1, a = 1 } } },
     { key = "maraxsis-trench", mod = "maraxsis", order = "m4a", defaults = {
         ["cwn-maraxsis-trench-amount"] = 1, ["cwn-maraxsis-trench-size"] = 1,
-    }, normal = { ["cwn-maraxsis-trench-amount"] = 8, ["cwn-maraxsis-trench-size"] = 1.5 },
+    }, normal = { ["cwn-maraxsis-trench-amount"] = 12, ["cwn-maraxsis-trench-size"] = 1.5 },
     vivid = { ["cwn-maraxsis-trench-amount"] = 20, ["cwn-maraxsis-trench-size"] = 2 } },
 }
 
@@ -210,9 +212,8 @@ function M.value(name)
     end
 
     if preset == "custom" then return copy(setting.value) end
-    if preset == "subtle" then return copy(planet.defaults[name]) end
-    local values = planet[preset]
-    if not values then values = planet.normal end
+    -- a planet without its own Subtle values uses the defaults
+    local values = planet[preset] or (preset == "subtle" and planet.defaults) or planet.normal
     local value = values[name]
     if value == nil then value = planet.defaults[name] end
     return copy(value)

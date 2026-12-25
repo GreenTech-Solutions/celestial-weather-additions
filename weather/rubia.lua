@@ -26,6 +26,7 @@ if true then
     if rubia_effects.type then rubia_effects = {rubia_effects} end
 
     local amount = tonumber(presets.value("cwn-rubia-particle-amount")) or 0
+    local clouds_amount = tonumber(presets.value("cwn-rubia-clouds-amount")) or 0
     local adjusted_effects = {}
     for _, effect in ipairs(rubia_effects) do
         local has_smoke = false
@@ -78,7 +79,7 @@ if true then
         rubia_weather_clouds.action_delivery.source_effects.offset_deviation = {{-160, -48}, {96, 48}}
         rubia_weather_clouds.action_delivery.source_effects.movement_slow_down_factor = 0.0
 
-        table.insert(rubia_effects, rubia_weather_clouds)
+        particle_amount.add(rubia_effects, rubia_weather_clouds, clouds_amount)
 
 
         local rubia_clouds_b = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
@@ -104,7 +105,7 @@ if true then
         rubia_weather_clouds_b.action_delivery.source_effects.offset_deviation = {{-160, -48}, {96, 48}}
         rubia_weather_clouds_b.action_delivery.source_effects.movement_slow_down_factor = 0.0
 
-        table.insert(rubia_effects, rubia_weather_clouds_b)
+        particle_amount.add(rubia_effects, rubia_weather_clouds_b, clouds_amount)
     end
 
 
@@ -128,7 +129,7 @@ if true then
         rubia_weather_dust.action_delivery.source_effects.offset_deviation = {{-160, -48}, {96, 48}}
         rubia_weather_dust.action_delivery.source_effects.movement_slow_down_factor = 0.0
 
-        table.insert(rubia_effects, rubia_weather_dust)
+        particle_amount.add(rubia_effects, rubia_weather_dust, clouds_amount)
     end
 
     data.raw["planet"]["rubia"].player_effects = #rubia_effects > 0 and rubia_effects or nil

@@ -9,6 +9,15 @@ end
 
 local presets = require("common.presets")
 
+---@param key string
+---@return table
+local function planet_by_key(key)
+    for _, planet in ipairs(presets.planets) do
+        if planet.key == key then return planet end
+    end
+    error("no planet " .. key)
+end
+
 ---@param value any
 ---@return any
 local function clone(value)
@@ -65,7 +74,7 @@ for _, level in ipairs({ "subtle", "normal", "vivid" }) do
     for _, planet in ipairs(presets.planets) do
         for name, default in pairs(planet.defaults) do
             local expected = default
-            if level ~= "subtle" and planet[level][name] ~= nil then expected = planet[level][name] end
+            if planet[level] and planet[level][name] ~= nil then expected = planet[level][name] end
             equal(presets.value(name), expected, planet.key .. " did not apply global " .. level .. " to " .. name)
         end
     end
@@ -73,7 +82,7 @@ end
 
 do
     settings = { startup = startup("vivid") }
-    local muria = presets.planets[9]
+    local muria = planet_by_key("muria")
     set(presets.setting_name(muria.key), "custom")
     set("cwn-muria-spores-amount", 7)
     equal(presets.value("cwn-muria-spores-amount"), 7, "Custom did not return the player's amount")
@@ -125,7 +134,7 @@ do
 end
 
 do
-    local planet = presets.planets[1]
+    local planet = planet_by_key("nauvis")
     local name = "cwn-nauvis-rain-amount"
     local saved = planet.defaults[name]
     planet.defaults[name] = 0
@@ -136,7 +145,7 @@ do
 end
 
 do
-    local planet = presets.planets[10]
+    local planet = planet_by_key("cubium")
     local name = "shibadisaster-cwa-cubium-sparks-color"
     local saved = planet.defaults[name]
     planet.defaults[name] = { r = 0, g = 0.25, b = 0.5, a = 1 }
@@ -248,8 +257,8 @@ for _, planet in ipairs(presets.planets) do
         local definition = settings_by_name[name]
         check(definition ~= nil, "settings.lua does not declare " .. name)
         equal(definition.default_value, default, "settings.lua default differs for " .. name)
-        for _, level in ipairs({ "normal", "vivid" }) do
-            local value = planet[level][name]
+        for _, level in ipairs({ "subtle", "normal", "vivid" }) do
+            local value = planet[level] and planet[level][name]
             if value ~= nil and type(value) == "number" then
                 check(value >= (definition.minimum_value or value) and value <= (definition.maximum_value or value),
                     level .. " is outside the setting bounds for " .. name)
@@ -259,6 +268,7 @@ for _, planet in ipairs(presets.planets) do
             end
         end
     end
+    for name in pairs(planet.subtle or {}) do check(planet.defaults[name] ~= nil, "subtle contains unknown key " .. name) end
     for name in pairs(planet.normal) do check(planet.defaults[name] ~= nil, "normal contains unknown key " .. name) end
     for name in pairs(planet.vivid) do check(planet.defaults[name] ~= nil, "vivid contains unknown key " .. name) end
 end
@@ -308,7 +318,7 @@ local planet_names_in_main = { nauvis = true, paracelsin = true, rubia = true, m
     ["maraxsis-trench"] = true }
 local indented_planets = { paracelsin = true, rubia = true, muria = true, cubium = true, rabbasca = true,
     panglia = true, igrys = true, khemia = true, pelagos = true, cerys = true, ["maraxsis-trench"] = true }
-local prefixed_new_settings = { ["cwn-paracelsin-ash-color"] = true, ["cwn-panglia-sparks-size"] = true,
+local prefixed_new_settings = { ["cwn-rubia-clouds-amount"] = true, ["cwn-paracelsin-ash-color"] = true, ["cwn-panglia-sparks-size"] = true,
     ["cwn-pelagos-water-ripples-speed"] = true, ["cwn-maraxsis-trench-size"] = true }
 
 for _, lang in ipairs({ "en", "ru" }) do

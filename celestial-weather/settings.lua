@@ -10,7 +10,7 @@ data:extend({
 		type = "double-setting",
 		name = "fulgora-particle-amount",
 		setting_type = "startup",
-		default_value = 6,
+		default_value = 9,
 		order = "a",
 	},{
 		type = "double-setting",

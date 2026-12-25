@@ -188,17 +188,17 @@ if settings.startup["enable-fulgora-weather"].value then
   local fu_weather = table.deepcopy(cluster_particles)
   fu_weather.action_delivery.source_effects.smoke_name= "fu_sand"
   fu_weather.action_delivery.source_effects.speed = {-0.28, 0}
-  fu_weather.action_delivery.source_effects.speed_multiplier = presets.value("fulgora-particle-speed")
+  fu_weather.action_delivery.source_effects.speed_multiplier = settings.startup["fulgora-particle-speed"].value
 
   local fu_fog = table.deepcopy(fog)
   fu_fog.color1 = {1, 0.667, 0.667, 0.7}
   fu_fog.color2 = {0.741, 0.475, 0.475, 0.7}
-  fu_fog.tick_factor = 0.00006 * presets.value("fulgora-fog-speed")
+  fu_fog.tick_factor = 0.00006 * settings.startup["fulgora-fog-speed"].value
   fu_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/entity/dense-clouds.png"
 -- implement --
   data.raw["planet"]["fulgora"].ticks_between_player_effects = 1
   local fulgora_effects = {}
-  particle_amount.add_count(fulgora_effects, fu_weather, presets.value("fulgora-particle-amount"))
+  particle_amount.add_count(fulgora_effects, fu_weather, settings.startup["fulgora-particle-amount"].value)
   data.raw["planet"]["fulgora"].player_effects = #fulgora_effects > 0 and fulgora_effects or nil
   data.raw["planet"]["fulgora"].surface_render_parameters = data.raw["planet"]["fulgora"]["surface_render_parameters"] or {}
   data.raw["planet"]["fulgora"].surface_render_parameters["fog"] = fu_fog
