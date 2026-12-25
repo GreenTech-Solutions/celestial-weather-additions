@@ -37,9 +37,9 @@ There is nothing to build or research. The weather plays all the time while you 
 - [Muluna](https://mods.factorio.com/mod/planet-muluna) has dust.
 - [Lignumis](https://mods.factorio.com/mod/lignumis) has rain with fog and the sound of rain.
 - Frozeta from [Secretas](https://mods.factorio.com/mod/secretas), Lemures from [Dea Dia](https://mods.factorio.com/mod/dea-dia-system) and Nix from [Metal and Stars](https://mods.factorio.com/mod/metal-and-stars) have snowstorms with fog.
-- [Paracelsin](https://mods.factorio.com/mod/Paracelsin) gets a volcanic winter, with black ash in place of snow and a sky that stays dark.
+- [Paracelsin](https://mods.factorio.com/mod/Paracelsin) gets a volcanic winter, with ash in place of snow and a sky that stays dark.
 - [Muria](https://mods.factorio.com/mod/Muria) has acidic fog with magenta spores from the lichens, green acid clouds and dust. Muria's own rain is off by default, and "Muria: enable original rain" brings it back.
-- [Rubia](https://mods.factorio.com/mod/rubia) gets much faster particles to match its strong wind, plus clouds and extra dust.
+- [Rubia](https://mods.factorio.com/mod/rubia) has streaks of sand in its strong wind, plus clouds and extra dust.
 - [Vesta](https://mods.factorio.com/mod/skewer_planet_vesta) has thicker fog and clouds, so the edge of the sea of clouds fades out softly.
 - [Pelagos](https://mods.factorio.com/mod/pelagos) has clouds and ripples on the water. Its tropical recolor is off by default, as Pelagos has its own.
 - [Panglia](https://mods.factorio.com/mod/panglia_planet) has teal clouds, dust, sparks and fog over the zones of sped-up time.
@@ -62,6 +62,7 @@ Videos of the other planets: [Vulcanus](https://i.imgur.com/9bvDttM.mp4), [Aquil
 
 All of them are startup settings. Settings for a modded planet show only when that planet's mod is installed.
 
+- "Weather preset" sets how strong the weather looks: Subtle, Normal or Vivid. Normal is the default. Most planets also have their own preset. Auto follows the common one unless you changed the values of that planet, and Custom uses only your values. Presets do not turn effects on or off, but Normal and Vivid always use the larger water ripples on Pelagos.
 - Each planet has switches for its effects, such as "Fulgora: enable sandstorms" or "Cerys: plasma arcs". Many effects also have a particle amount, speed or color.
 - Planets from Celestial Weather Additions, Cerys and Maraxsis also have one switch for those effects, such as "Enable Rubia changes". On Paracelsin the snowstorm has its own switch, "Paracelsin: enable snowstorms".
 - "Paracelsin: replace snow with ash particles" and "Paracelsin: enable constant darkness" make up the volcanic winter. Both are on by default. The ash only shows while the Paracelsin snowstorm is on.
@@ -75,6 +76,8 @@ This covers Celestial Weather, Celestial Weather (2.1 Fork) and Celestial Weathe
 Use Factorio 2.1.18 or later. Back up your save, turn off the old mod and turn on this one before loading.
 
 Settings carry over from Celestial Weather, its 2.1 fork and every version of Celestial Weather Additions, with two exceptions. Additions 1.3 and 2.0 have a setting that removes the snow of the Paracelsin mod itself, and this mod has none. Here "Paracelsin: replace snow with ash particles" only recolors the snowstorm of this mod. Additions 2.0 also has its own settings for Vulcanus, Fulgora, Aquilo, Moshine, Corrundum, Muluna, Lignumis, Frozeta, Lemures and Nix. This mod uses the Celestial Weather settings for those planets, so look through them after switching.
+
+The weather is easier to see by default. Pick the Subtle preset to get the previous look. Rubia has slower wind in every preset, so choose Custom there to get its old wind back.
 
 ## Compatibility
 
