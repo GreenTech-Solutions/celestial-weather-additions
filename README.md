@@ -26,11 +26,13 @@ Setting names match Celestial Weather and Celestial Weather Additions 1.2. Do no
 | `migrated_storage.lua` | Copy of `lua/migrated_storage.lua` from factorio-mod-tools. The check fails if it differs |
 | `graphics/`, `sounds/` | Textures and the rain sound |
 | `locale/` | English, Russian and Chinese text |
-| `tools/portal/` | Mod portal page (`description.md`) and the script that publishes it |
+| `tools/portal/` | Mod portal page: text (`description.md`) and other fields (`details.json`) |
 
 ## Checks and releases
 
 Checks, the load test and releases run through [factorio-mod-tools](https://github.com/GreenTech-Solutions/factorio-mod-tools) (`.github/workflows/release.yml`). Run `factorio-mod-check` locally before a pull request. A pull request with a release-triggering commit needs a `changes/<name>.<type>` fragment or the `no-notes` label (details in the factorio-mod-tools README). The release workflow writes the version and `changelog.txt`, so do not edit them by hand.
+
+The mod portal page is set from `info.json` and `tools/portal/` on a push to `master` that changes them and after a release (`portal.yml`).
 
 ## License
 
