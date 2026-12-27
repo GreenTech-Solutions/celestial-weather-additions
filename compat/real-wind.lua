@@ -76,7 +76,7 @@ local planets = {
     { mod = "dea-dia-system", surface = "lemures", base = 1.0, gust = 1.0, weather = on("enable-lemures-weather") },
     { mod = "metal-and-stars", surface = "nix", base = 0.8, gust = 0.9, weather = on("enable-nix-weather") },
     { mod = "Paracelsin", surface = "paracelsin", base = 0.8, gust = 1.0,
-        weather = on("enable-paracelsin-weather") or additions("paracelsin", { "ash-snow" }) },
+        weather = on("enable-paracelsin-weather") },
     -- rain and clouds
     { mod = "lignumis", surface = "lignumis", base = 1.0, gust = 1.2, trees = true, weather = on("enable-lignumis-weather") },
     { mod = "pelagos", surface = "pelagos", base = 1.1, gust = 1.4, weather = additions("pelagos", { "enable-clouds" }) },
