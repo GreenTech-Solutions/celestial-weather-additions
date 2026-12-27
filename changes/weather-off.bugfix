@@ -1,3 +1,0 @@
-Fixed a crash on startup when the Paracelsin weather was disabled
-Fixed a crash in saves that kept the Paracelsin surface after the mod was removed
-Fixed that Real Wind gusts were added to Paracelsin when its weather was disabled
