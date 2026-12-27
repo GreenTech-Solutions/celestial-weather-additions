@@ -1,9 +1,11 @@
 local function modify_surface_visuals(surface)
-    -- checking if the mod is enabled isn't needed since no surface names will match anyway
-
     ------ PARACELSIN ------
     if surface.name == "paracelsin" then
-        if settings.startup["shibadisaster-cwa-paracelsin-always-dark"].value and settings.startup["shibadisaster-cwa-enable-paracelsin-changes"].value then
+        -- The surface outlives a removed planet mod, and another mod can create one with this name: the settings exist
+        -- only while Paracelsin is installed.
+        local enable_changes = settings.startup["shibadisaster-cwa-enable-paracelsin-changes"]
+        local always_dark = settings.startup["shibadisaster-cwa-paracelsin-always-dark"]
+        if enable_changes and always_dark and enable_changes.value and always_dark.value then
             surface.daytime = 0.5
             surface.freeze_daytime = true
         end
