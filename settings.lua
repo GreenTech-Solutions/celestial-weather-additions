@@ -1,5 +1,6 @@
 -- Celestial Weather settings (merged base mod), names unchanged so existing values carry over
 require("__celestial-weather-additions-updated__.celestial-weather.settings")
+local presets = require("common.presets")
 
 -- TODO: make settings disappear when relevant mod isn't loaded
 if mods["rubia"] then
@@ -19,7 +20,7 @@ if mods["rubia"] then
             name = "shibadisaster-cwa-rubia-particle-speed",
             setting_type = "startup",
             default_value = 1.0,
-            minimum_value = 0.1,
+            minimum_value = 0.01,
             maximum_value = 10.0,
             order = "a1"
         }
@@ -54,6 +55,18 @@ if mods["rubia"] then
             minimum_value = 0,
             maximum_value = 20,
             order = "a1a"
+        }
+    })
+
+    data:extend({
+        {
+            type = "double-setting",
+            name = "cwn-rubia-clouds-amount",
+            setting_type = "startup",
+            default_value = 1.0,
+            minimum_value = 0,
+            maximum_value = 20,
+            order = "a4"
         }
     })
 end
@@ -310,6 +323,16 @@ if mods["Paracelsin"] then
             order = "d2"
         }
     })
+
+    data:extend({
+        {
+            type = "color-setting",
+            name = "cwn-paracelsin-ash-color",
+            setting_type = "startup",
+            default_value = {0.188, 0.188, 0.188, 1.0},
+            order = "d3"
+        }
+    })
 end
 
 
@@ -550,6 +573,15 @@ if mods["panglia_planet"] then
             minimum_value = 0,
             maximum_value = 20,
             order = "g2a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-panglia-sparks-size",
+            setting_type = "startup",
+            default_value = 1,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "g2b"
         }
     })
 end
@@ -801,6 +833,15 @@ if mods["pelagos"] then
             setting_type = "startup",
             default_value = {224.0/255.0, 224.0/255.0, 1.0, 1.0},
             order = "j4a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-pelagos-water-ripples-speed",
+            setting_type = "startup",
+            default_value = 1,
+            minimum_value = 0,
+            maximum_value = 50,
+            order = "j4b"
         }
     })
 end
@@ -1010,6 +1051,15 @@ if mods["maraxsis"] then
             minimum_value = 0,
             maximum_value = 20,
             order = "m6a"
+        },
+        {
+            type = "double-setting",
+            name = "cwn-maraxsis-trench-size",
+            setting_type = "startup",
+            default_value = 1,
+            minimum_value = 0.25,
+            maximum_value = 4,
+            order = "m6b"
         }
     })
 end
@@ -1087,14 +1137,35 @@ data:extend({
 
 -- Real Rain and Real Wind give Nauvis their own weather cycle; the static rain, falling leaves and wind gusts of this
 -- mod would come on top of it, so they are turned off and hidden while those mods are installed
+local preset_settings = {
+    {
+        type = "string-setting", name = "cwn-weather-preset", setting_type = "startup",
+        default_value = "normal", allowed_values = { "subtle", "normal", "vivid" }, order = "0"
+    }
+}
+for _, planet in ipairs(presets.planets) do
+    if not planet.mod or mods[planet.mod] then
+        table.insert(preset_settings, {
+            type = "string-setting",
+            name = presets.setting_name(planet.key),
+            setting_type = "startup",
+            default_value = "auto",
+            allowed_values = { "auto", "subtle", "normal", "vivid", "custom" },
+            order = planet.order,
+            localised_description = { "cwn-preset.planet-description" }
+        })
+    end
+end
+data:extend(preset_settings)
+
 local real_weather_overlaps = {
-    ["real-rain"] = { "cwn-nauvis-rain", "cwn-nauvis-rain-amount", "cwn-nauvis-rain-volume" },
+    ["real-rain"] = { "cwn-nauvis-rain", "cwn-nauvis-rain-amount", "cwn-nauvis-rain-volume", "cwn-nauvis-preset" },
     ["real-wind"] = { "cwn-nauvis-falling-leaves", "cwn-nauvis-wind-gusts" }
 }
 for mod_name, setting_names in pairs(real_weather_overlaps) do
     if mods[mod_name] then
         for _, name in pairs(setting_names) do
-            for _, setting_type in pairs({ "bool-setting", "int-setting", "double-setting" }) do
+            for _, setting_type in pairs({ "bool-setting", "int-setting", "double-setting", "string-setting" }) do
                 local setting = data.raw[setting_type] and data.raw[setting_type][name]
                 if setting then
                     setting.hidden = true

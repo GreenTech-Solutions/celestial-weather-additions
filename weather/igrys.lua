@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 local particle_amount = require("common.particle-amount")
 
@@ -8,8 +9,8 @@ if true then
 
     if settings.startup["shibadisaster-cwa-igrys-enable-fog"].value then
         local igrys_fog = table.deepcopy(common_effects.fog)
-        igrys_fog.color1 = settings.startup["shibadisaster-cwa-igrys-fog-color"].value
-        igrys_fog.color2 = settings.startup["shibadisaster-cwa-igrys-fog-color"].value
+        igrys_fog.color1 = presets.value("shibadisaster-cwa-igrys-fog-color")
+        igrys_fog.color2 = presets.value("shibadisaster-cwa-igrys-fog-color")
         igrys_fog.tick_factor = 0.000005
         igrys_fog.detail_noise_texture.filename = "__celestial-weather-additions-updated__/graphics/vfx/tess-fog.png"
         igrys_fog.fog_type = "gleba"
@@ -73,9 +74,9 @@ if true then
     if settings.startup["shibadisaster-cwa-igrys-enable-sparkles"].value then
         local igrys_sparks = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         igrys_sparks.name = "igrys_sparks"
-        igrys_sparks.color = {1.0, 0.75, 0.5}
-        igrys_sparks.start_scale = 0.25 * settings.startup["cwn-igrys-sparkles-size"].value
-        igrys_sparks.end_scale = 0.25 * settings.startup["cwn-igrys-sparkles-size"].value
+        igrys_sparks.color = presets.value("shibadisaster-cwa-igrys-sparkles-color")
+        igrys_sparks.start_scale = 0.25 * presets.value("cwn-igrys-sparkles-size")
+        igrys_sparks.end_scale = 0.25 * presets.value("cwn-igrys-sparkles-size")
         igrys_sparks.duration = 60
         igrys_sparks.fade_in_duration = 20
         igrys_sparks.fade_away_duration = 20
@@ -95,16 +96,16 @@ if true then
         igrys_weather_sparks.action_delivery.source_effects.repeat_count = 1
         igrys_weather_sparks.action_delivery.source_effects.probability = 0.2
 
-        particle_amount.add(igrys_effects, igrys_weather_sparks, settings.startup["cwn-igrys-sparkles-amount"].value)
+        particle_amount.add(igrys_effects, igrys_weather_sparks, presets.value("cwn-igrys-sparkles-amount"))
     end
 
 
     if settings.startup["shibadisaster-cwa-igrys-enable-sparkles"].value then
         local igrys_sparks_small = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         igrys_sparks_small.name = "igrys_sparks_small"
-        igrys_sparks_small.color = settings.startup["shibadisaster-cwa-igrys-sparkles-color"].value
-        igrys_sparks_small.start_scale = 0.1 * settings.startup["cwn-igrys-sparkles-size"].value
-        igrys_sparks_small.end_scale = 0.1 * settings.startup["cwn-igrys-sparkles-size"].value
+        igrys_sparks_small.color = presets.value("shibadisaster-cwa-igrys-sparkles-color")
+        igrys_sparks_small.start_scale = 0.1 * presets.value("cwn-igrys-sparkles-size")
+        igrys_sparks_small.end_scale = 0.1 * presets.value("cwn-igrys-sparkles-size")
         igrys_sparks_small.duration = 60
         igrys_sparks_small.fade_in_duration = 20
         igrys_sparks_small.fade_away_duration = 20
@@ -124,16 +125,16 @@ if true then
         igrys_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         igrys_weather_sparks_small.action_delivery.source_effects.probability = 0.4
 
-        particle_amount.add(igrys_effects, igrys_weather_sparks_small, settings.startup["cwn-igrys-sparkles-amount"].value)
+        particle_amount.add(igrys_effects, igrys_weather_sparks_small, presets.value("cwn-igrys-sparkles-amount"))
     end
 
 
     if settings.startup["shibadisaster-cwa-igrys-enable-sparkles"].value then
         local igrys_sparks_large = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         igrys_sparks_large.name = "igrys_sparks_large"
-        igrys_sparks_large.color = settings.startup["shibadisaster-cwa-igrys-sparkles-color"].value
-        igrys_sparks_large.start_scale = 0.5 * settings.startup["cwn-igrys-sparkles-size"].value
-        igrys_sparks_large.end_scale = 0.5 * settings.startup["cwn-igrys-sparkles-size"].value
+        igrys_sparks_large.color = presets.value("shibadisaster-cwa-igrys-sparkles-color")
+        igrys_sparks_large.start_scale = 0.5 * presets.value("cwn-igrys-sparkles-size")
+        igrys_sparks_large.end_scale = 0.5 * presets.value("cwn-igrys-sparkles-size")
         igrys_sparks_large.duration = 60
         igrys_sparks_large.fade_in_duration = 20
         igrys_sparks_large.fade_away_duration = 20
@@ -153,7 +154,7 @@ if true then
         igrys_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         igrys_weather_sparks_large.action_delivery.source_effects.probability = 0.2
 
-        particle_amount.add(igrys_effects, igrys_weather_sparks_large, settings.startup["cwn-igrys-sparkles-amount"].value)
+        particle_amount.add(igrys_effects, igrys_weather_sparks_large, presets.value("cwn-igrys-sparkles-amount"))
     end
 
 

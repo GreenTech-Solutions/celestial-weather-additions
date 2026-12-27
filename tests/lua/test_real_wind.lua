@@ -71,6 +71,24 @@ end
 
 do
     local case = cases[4]
+    local startup = active_startup(case, 0)
+    startup["cwn-weather-preset"] = { value = "vivid" }
+    startup["cwn-cubium-preset"] = { value = "vivid" }
+    local registry = run(startup, case.mod)
+    check(registry.data.cubium ~= nil, "explicit Vivid did not register Cubium at player amount zero")
+end
+
+do
+    local case = cases[4]
+    local startup = active_startup(case, 0)
+    startup["cwn-weather-preset"] = { value = "vivid" }
+    startup["cwn-cubium-preset"] = { value = "auto" }
+    local registry = run(startup, case.mod)
+    check(registry.data.cubium == nil, "Auto did not remove Cubium when its custom amount was zero")
+end
+
+do
+    local case = cases[4]
     local startup = active_startup(case, 1)
     startup["shibadisaster-cwa-cubium-enable-sparks"].value = false
     local registry = run(startup, case.mod)

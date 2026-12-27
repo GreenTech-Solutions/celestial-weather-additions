@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 local particle_amount = require("common.particle-amount")
 
@@ -41,8 +42,8 @@ local function add_particle_effect(player_effects, effect)
             spread_duration = effect.duration,
             fade_in_duration = effect.fade_in_duration,
             fade_away_duration = effect.fade_away_duration,
-            start_scale = effect.start_scale,
-            end_scale = effect.end_scale,
+            start_scale = effect.start_scale * (effect.size_setting and presets.value(effect.size_setting) or 1),
+            end_scale = effect.end_scale * (effect.size_setting and presets.value(effect.size_setting) or 1),
             color = premultiply_alpha(effect.color),
             movement_slow_down_factor = 1,
             affected_by_wind = false,
@@ -62,7 +63,7 @@ local function add_particle_effect(player_effects, effect)
     if effect.repeat_count then
         source_effects.repeat_count = effect.repeat_count
     end
-    particle_amount.add(player_effects, trigger, effect.amount_setting and settings.startup[effect.amount_setting].value or 1)
+    particle_amount.add(player_effects, trigger, effect.amount_setting and presets.value(effect.amount_setting) or 1)
 end
 
 local function get_player_effects(planet)
@@ -172,6 +173,7 @@ local planets = {
                 color = {0.55, 0.65, 0.72, 0.65},
                 start_scale = 0.041,
                 end_scale = 0.041,
+                size_setting = "cwn-maraxsis-trench-size",
                 duration = 900,
                 fade_in_duration = 150,
                 fade_away_duration = 150,
@@ -190,6 +192,7 @@ local planets = {
                 color = {0.3, 1.0, 0.8, 0.8},
                 start_scale = 0.07,
                 end_scale = 0.09,
+                size_setting = "cwn-maraxsis-trench-size",
                 duration = 300,
                 fade_in_duration = 100,
                 fade_away_duration = 150,

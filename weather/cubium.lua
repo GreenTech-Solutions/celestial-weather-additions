@@ -1,3 +1,4 @@
+local presets = require("common.presets")
 local common_effects = require("common.common-effects")
 local particle_amount = require("common.particle-amount")
 
@@ -57,9 +58,9 @@ if true then
     if settings.startup["shibadisaster-cwa-cubium-enable-sparks"].value then
         local cubium_sparks_small = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         cubium_sparks_small.name = "cubium_sparks_small"
-        cubium_sparks_small.color = settings.startup["shibadisaster-cwa-cubium-sparks-color"].value
-        cubium_sparks_small.start_scale = 0.1 * settings.startup["cwn-cubium-sparks-size"].value
-        cubium_sparks_small.end_scale = 0.2 * settings.startup["cwn-cubium-sparks-size"].value
+        cubium_sparks_small.color = presets.value("shibadisaster-cwa-cubium-sparks-color")
+        cubium_sparks_small.start_scale = 0.1 * presets.value("cwn-cubium-sparks-size")
+        cubium_sparks_small.end_scale = 0.2 * presets.value("cwn-cubium-sparks-size")
         cubium_sparks_small.duration = 120
         cubium_sparks_small.fade_in_duration = 40
         cubium_sparks_small.fade_away_duration = 40
@@ -79,16 +80,16 @@ if true then
         cubium_weather_sparks_small.action_delivery.source_effects.repeat_count = 1
         cubium_weather_sparks_small.action_delivery.source_effects.probability = 0.5
 
-        particle_amount.add(cubium_effects, cubium_weather_sparks_small, settings.startup["cwn-cubium-sparks-amount"].value)
+        particle_amount.add(cubium_effects, cubium_weather_sparks_small, presets.value("cwn-cubium-sparks-amount"))
     end
 
 
     if settings.startup["shibadisaster-cwa-cubium-enable-sparks"].value then
         local cubium_sparks_large = table.deepcopy(data.raw["trivial-smoke"]["aquilo-snow-smoke"])
         cubium_sparks_large.name = "cubium_sparks_large"
-        cubium_sparks_large.color = settings.startup["shibadisaster-cwa-cubium-sparks-color"].value
-        cubium_sparks_large.start_scale = 0.2 * settings.startup["cwn-cubium-sparks-size"].value
-        cubium_sparks_large.end_scale = 0.3 * settings.startup["cwn-cubium-sparks-size"].value
+        cubium_sparks_large.color = presets.value("shibadisaster-cwa-cubium-sparks-color")
+        cubium_sparks_large.start_scale = 0.2 * presets.value("cwn-cubium-sparks-size")
+        cubium_sparks_large.end_scale = 0.3 * presets.value("cwn-cubium-sparks-size")
         cubium_sparks_large.duration = 120
         cubium_sparks_large.fade_in_duration = 40
         cubium_sparks_large.fade_away_duration = 40
@@ -108,7 +109,7 @@ if true then
         cubium_weather_sparks_large.action_delivery.source_effects.repeat_count = 1
         cubium_weather_sparks_large.action_delivery.source_effects.probability = 0.5
 
-        particle_amount.add(cubium_effects, cubium_weather_sparks_large, settings.startup["cwn-cubium-sparks-amount"].value)
+        particle_amount.add(cubium_effects, cubium_weather_sparks_large, presets.value("cwn-cubium-sparks-amount"))
     end
 
     if #cubium_effects >= 1 then

@@ -3,6 +3,8 @@
 --
 -- Left out: Nauvis (Real Wind has it already), Rubia, Muluna and Cerys (their mods set the surface wind themselves),
 -- Maraxsis (under water) and Rabbasca (almost no atmosphere).
+
+local presets = require("common.presets")
 --
 -- Multipliers scale Real Wind's base and gust speed: above 1 where the weather is a storm, below 1 where it is calm.
 -- Leaves and swaying trees only on Lignumis: elsewhere the trees are dead lichen or there are none.
@@ -37,8 +39,8 @@ local function additions(planet, effects, amounts)
         local name = "shibadisaster-cwa-" .. planet .. "-" .. effect
         if on(name) then
             local amount_name = amounts and amounts[effect]
-            local amount = amount_name and settings.startup[amount_name]
-            if not amount or amount.value > 0 then any_enabled = true end
+            local amount = amount_name and presets.value(amount_name)
+            if not amount or amount > 0 then any_enabled = true end
         end
     end
     return any_enabled
